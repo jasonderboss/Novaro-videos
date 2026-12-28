@@ -1,0 +1,256 @@
+{
+ "id": "ernaehrung-01-proteinpulver",
+ "tempo": 1.04,
+ "thema": "Ernährung",
+ "nr": 1,
+ "quelle": "DGE, FAQ Protein 2021 · Verbraucherzentrale BW, Eiweißtabelle",
+ "text": "Proteinpulver: Team ja oder Team nein? 👇 Ernährung #2 kommt. #ernährung #protein #eiweiß #fitness #muskelaufbau",
+ "szenen": [
+  {
+   "sag": "Du brauchst wahrscheinlich gar kein Proteinpulver.",
+   "bild": {
+    "typ": "text",
+    "zeilen": [
+     "DU BRAUCHST",
+     {
+      "s": "KEIN",
+      "k": "kein",
+      "c": "or"
+     },
+     {
+      "s": "PROTEINPULVER",
+      "k": "proteinpulver",
+      "c": "ac"
+     }
+    ]
+   }
+  },
+  {
+   "sag": "Rechne kurz mit. Es dauert keine Minute.",
+   "bild": {
+    "typ": "uhr",
+    "bis": 60,
+    "einheit": "SEKUNDEN",
+    "k": "es"
+   }
+  },
+  {
+   "sag": "Die Deutsche Gesellschaft für Ernährung empfiehlt {0,8|null Komma acht} Gramm Eiweiß pro Kilo Körpergewicht. Am Tag.",
+   "bild": {
+    "typ": "zahl",
+    "quelle": true,
+    "bis": 0.8,
+    "dez": 1,
+    "nach": " g",
+    "unter": "PRO KILO AM TAG",
+    "k": "0,8",
+    "k2": "pro"
+   }
+  },
+  {
+   "sag": "Wiegst du {70|siebzig} Kilo, sind das {56|sechsundfünfzig} Gramm.",
+   "bild": {
+    "typ": "liste",
+    "titel": "DEINE RECHNUNG",
+    "punkte": [
+     {
+      "e": "⚖️",
+      "s": "70 KILO",
+      "k": "70"
+     },
+     {
+      "e": "✖️",
+      "s": "0,8 GRAMM",
+      "k": "sind"
+     },
+     {
+      "e": "🎯",
+      "s": "56 GRAMM",
+      "k": "56"
+     }
+    ]
+   }
+  },
+  {
+   "sag": "Und das gilt auch, wenn du vier bis fünf Mal pro Woche eine halbe Stunde Sport machst.",
+   "bild": {
+    "typ": "woche",
+    "quelle": true,
+    "titel": "AUCH MIT SPORT",
+    "k": "vier",
+    "tage": [
+     {
+      "s": "30 MINUTEN"
+     },
+     {
+      "s": "30 MINUTEN"
+     },
+     {},
+     {
+      "s": "30 MINUTEN"
+     },
+     {
+      "s": "30 MINUTEN"
+     },
+     {
+      "s": "30 MINUTEN"
+     },
+     {}
+    ]
+   }
+  },
+  {
+   "sag": "Jetzt schau, wie schnell das geht.",
+   "bild": {
+    "typ": "text",
+    "inv": true,
+    "zeilen": [
+     "SO SCHNELL",
+     {
+      "s": "GEHT DAS",
+      "k": "schnell"
+     }
+    ]
+   }
+  },
+  {
+   "sag": "Eine Schüssel Quark, {250|zweihundertfünfzig} Gramm: rund {27|siebenundzwanzig} Gramm Eiweiß.",
+   "bild": {
+    "typ": "emoji",
+    "quelle": true,
+    "titel": "MORGENS",
+    "teile": [
+     {
+      "e": "🥣",
+      "l": "250 G QUARK",
+      "r": "27 G EIWEISS",
+      "k": "quark"
+     }
+    ]
+   }
+  },
+  {
+   "sag": "Ein Hähnchenfilet dazu: {29|neunundzwanzig} Gramm. Und du bist schon am Ziel.",
+   "bild": {
+    "typ": "emoji",
+    "quelle": true,
+    "titel": "MITTAGS",
+    "teile": [
+     {
+      "e": "🍗",
+      "l": "120 G HÄHNCHEN",
+      "r": "29 G EIWEISS",
+      "k": "hähnchenfilet"
+     }
+    ]
+   }
+  },
+  {
+   "sag": "Ohne Fleisch? Geht auch. {100|Hundert} Gramm trockene Linsen: {25|fünfundzwanzig} Gramm. Zwei Eier: {13|dreizehn}. Eine Scheibe Käse: gut {7|sieben}.",
+   "bild": {
+    "typ": "liste",
+    "quelle": true,
+    "titel": "OHNE FLEISCH",
+    "punkte": [
+     {
+      "e": "🍲",
+      "s": "100 G LINSEN",
+      "r": "25 G",
+      "k": "100"
+     },
+     {
+      "e": "🥚",
+      "s": "2 EIER",
+      "r": "13 G",
+      "k": "zwei"
+     },
+     {
+      "e": "🧀",
+      "s": "30 G KÄSE",
+      "r": "7 G",
+      "k": "eine"
+     }
+    ]
+   }
+  },
+  {
+   "sag": "Wann brauchst du mehr? Wenn du mindestens fünf Stunden pro Woche ernsthaft trainierst.",
+   "bild": {
+    "typ": "uhr",
+    "titel": "DU BRAUCHST MEHR AB",
+    "bis": 5,
+    "einheit": "STD / WOCHE",
+    "k": "mindestens"
+   }
+  },
+  {
+   "sag": "Dann nennen Fachgesellschaften {1,2|eins Komma zwei} bis {2|zwei} Gramm pro Kilo.",
+   "bild": {
+    "typ": "balken",
+    "quelle": true,
+    "dez": 1,
+    "titel": "GRAMM PRO KILO",
+    "werte": [
+     {
+      "v": 0.8,
+      "l": "NORMAL",
+      "k": "dann"
+     },
+     {
+      "v": 1.2,
+      "l": "VIEL SPORT",
+      "c": "ac",
+      "k": "1,2"
+     },
+     {
+      "v": 2,
+      "l": "OBERGRENZE",
+      "c": "ac",
+      "k": "2"
+     }
+    ]
+   }
+  },
+  {
+   "sag": "Pulver ist also praktisch. Aber es ist kein Muss.",
+   "bild": {
+    "typ": "vs",
+    "a": {
+     "e": "🥤",
+     "s": "PRAKTISCH",
+     "ok": true,
+     "k": "praktisch"
+    },
+    "b": {
+     "e": "🥤",
+     "s": "EIN MUSS",
+     "ok": false,
+     "k": "kein"
+    }
+   }
+  },
+  {
+   "sag": "Hast du kranke Nieren, klär deine Menge bitte ärztlich ab.",
+   "bild": {
+    "typ": "emoji",
+    "teile": [
+     {
+      "e": "🩺",
+      "l": "NIEREN KRANK?",
+      "r": "ERST ZUM ARZT",
+      "k": "kranke"
+     }
+    ]
+   }
+  },
+  {
+   "sag": "Proteinpulver: Team ja oder Team nein? Folge für Ernährung Nummer {2|zwei}.",
+   "bild": {
+    "typ": "schluss",
+    "kommentar": "Team nein!",
+    "k": "folge",
+    "ende": "FOLGE FÜR|ERNÄHRUNG #2"
+   }
+  }
+ ]
+}

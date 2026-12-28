@@ -1,0 +1,116 @@
+<style>@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf)}@font-face{font-family:IB;src:url(/usr/share/fonts/opentype/inter/Inter-Bold.otf)}body{margin:0}</style><canvas id=c width=1080 height=1920></canvas>
+<script>
+// Zeichnet jedes Bild zum Zeitpunkt t. Die Bildtypen stehen unten in SC, Beschreibung in ANLEITUNG.md.
+const X=c.getContext('2d',{alpha:false}),BK='#101214',CR='#F4F1EA',OR='#FF5A1F',LI='#D8FF2E',GR='#3A3E42',DK='#1D2023';
+const ACC={Motivation:LI,Disziplin:'#FF9F1C','Ernährung':'#5BE58A','Übungen':'#4CC9FF',Gym:'#FF4D6D'};
+let TL,AC=LI,CH=[];
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),P=(t,a,d)=>cl((t-a)/d),eo=x=>1-(1-x)**3,io=x=>x<.5?4*x**3:1-(2-2*x)**3/2,bk=x=>x<=0?0:x>=1?1:1+2.7*(x-1)**3+1.7*(x-1)**2,L=(a,b,x)=>a+(b-a)*x;
+const col=k=>({ac:AC,cr:CR,or:OR,bk:BK,gr:'#7D8388'}[k]||CR);
+const norm=s=>s.toLowerCase().replace(/[^a-zäöüß0-9]/g,'');
+// Zeitpunkt eines Stichworts in der Szene: "wort" oder "wort/2" für das zweite Vorkommen
+function at(s,k){let[w,n]=String(k).split('/');let f=s.words.filter(x=>norm(x.w).startsWith(norm(w)));let h=f[(n||1)-1];if(!h)throw Error('Stichwort fehlt: "'+k+'" in: '+s.words.map(x=>x.w).join(' '));return h.a-.05}
+const when=(s,it,i,n)=>it.k?at(s,it.k):s.start+(s.end-s.start)*.7*i/n;
+function T(s,x,y,sz,co,o={}){X.save();X.translate(x,y);if(o.r)X.rotate(o.r);if(o.s!=null)X.scale(o.s,o.s);X.globalAlpha*=o.a??1;X.font=`${sz}px ${o.f||'Anton'}`;if(o.mw){let w=X.measureText(s).width;if(w>o.mw)X.font=`${sz*o.mw/w}px ${o.f||'Anton'}`}X.textAlign=o.al||'center';X.textBaseline='middle';X.fillStyle=co;X.fillText(s,0,0);X.restore()}
+const fit=(s,w,mx,f='Anton')=>{X.font=`100px ${f}`;return Math.min(mx,100*w/X.measureText(s).width)};
+function ln(p,w,co){X.beginPath();p.forEach((q,i)=>i?X.lineTo(...q):X.moveTo(...q));X.lineWidth=w;X.strokeStyle=co;X.lineCap=X.lineJoin='round';X.stroke()}
+function rr(x,y,w,h,r,co,st){X.beginPath();X.roundRect(x,y,w,h,r);if(co){X.fillStyle=co;X.fill()}if(st){X.strokeStyle=st;X.lineWidth=6;X.stroke()}}
+function cross(x,y,r,w,co,p=1){let a=cl(p*2),b=cl(p*2-1);if(a>0)ln([[x-r,y-r],[x-r+2*r*a,y-r+2*r*a]],w,co);if(b>0)ln([[x+r,y-r],[x+r-2*r*b,y-r+2*r*b]],w,co)}
+function check(x,y,r,w,co,p=1){if(p<=0)return;let a=[x-r,y],b=[x-r*.25,y+r*.7],d=[x+r,y-r*.7],q=cl(p*2.5),z=cl((p-.4)/.6),l=[a,[L(a[0],b[0],q),L(a[1],b[1],q)]];if(z>0)l.push([L(b[0],d[0],z),L(b[1],d[1],z)]);ln(l,w,co)}
+function logo(x,y,k,co,g=1){X.save();X.translate(x,y);X.scale(k,k);X.translate(-535,-455);X.fillStyle=co;X.fill(new Path2D('M280 340H405L600 622V740H562L390 492V740H280Z'));let u=(1-g)*300;X.fill(new Path2D(`M600 740V${330+u}H520L655 ${160+u}L790 ${330+u}H710V740Z`));X.restore()}
+// ---------- Figur: Hüfte, Oberkörperwinkel, Füße und Hände; Knie und Ellbogen werden berechnet ----------
+function ik(a,b,l1,l2,side){let dx=b[0]-a[0],dy=b[1]-a[1],D=Math.min(Math.hypot(dx,dy),l1+l2-.5)||1,k=(l1*l1-l2*l2+D*D)/(2*D),h=Math.sqrt(Math.max(0,l1*l1-k*k)),R=Math.hypot(dx,dy)||1,ux=dx/R,uy=dy/R;return[[a[0]+ux*k-uy*h*side,a[1]+uy*k+ux*h*side],[a[0]+ux*D,a[1]+uy*D]]}
+const mix=(a,b,d)=>a.map((v,i)=>L(v,b[i],d));
+// Körper gerade von den Zehen zur Schulter, für Liegestütz und Co.
+const line=(sy,sag=0)=>{let dx=Math.sqrt(490**2-sy**2),F=[-245,-12],S=[F[0]+dx,F[1]-sy],H=[L(F[0],S[0],.612),L(F[1],S[1],.612)+sag];return{F,S,H,tor:Math.atan2(S[0]-H[0],H[1]-S[1])}};
+const MV={ // d: 0 = Start, 1 = Endstellung; ph: laufende Phase für Gehen/Laufen
+squat:d=>({hip:mix([0,-298],[-125,-165],d),tor:L(.02,.62,d),f:[[0,0]],arm:L(.12,1.5,d)}),
+goblet:d=>({hip:mix([0,-298],[-125,-165],d),tor:L(.02,.5,d),f:[[0,0]],hs:[62,62],eq:'kb'}),
+barsquat:d=>({hip:mix([0,-298],[-120,-170],d),tor:L(.05,.7,d),f:[[0,0]],hs:[-22,12],eq:'bar',bend:-1}),
+wallsit:()=>({hip:[-140,-160],tor:0,f:[[10,0]],arm:1.2,wall:-190}),
+lunge:d=>({hip:mix([0,-268],[0,-165],d),tor:.03,f:[[118,0],[-128,-6]],arm:.15}),
+pushup:d=>{let q=line(L(172,62,d));return{hip:q.H,tor:q.tor,f:[[q.F[0],-6]],h:[222,0],toe:1,bend:1}},
+kneepushup:d=>{let sy=L(170,62,d),dx=Math.sqrt(335**2-sy*sy),K=[-100,-14],S=[K[0]+dx,-14-sy],H=[L(K[0],S[0],.43),L(K[1],S[1],.43)];return{hip:H,tor:Math.atan2(S[0]-H[0],H[1]-S[1]),knee:K,f:[[-225,-60]],h:[222,0],bend:1}},
+plank:(d,ph,bad)=>{let q=line(86,bad?48*d:Math.sin(ph*14)*2);return{hip:q.H,tor:q.tor,f:[[q.F[0],-6]],fore:1,toe:1}},
+climber:d=>{let q=line(168);return{hip:q.H,tor:q.tor,f:[[q.F[0],-6],mix([q.F[0],-6],[70,-40],d)],h:[222,0],toe:1}},
+hinge:d=>({hip:mix([0,-296],[-95,-262],d),tor:L(.02,1.25,d),f:[[0,0]],hang:1,eq:'bar'}),
+row:d=>({hip:[-88,-262],tor:1.12,f:[[0,0]],hs:mix([0,168],[-70,72],d),eq:'db',bend:1}),
+press:d=>({hip:[0,-298],tor:0,f:[[0,0]],hs:mix([62,-14],[8,-170],d),eq:'db'}),
+curl:d=>({hip:[0,-298],tor:.02,f:[[0,0]],ua:3.05,fa:L(2.95,.45,d),eq:'db'}),
+bridge:d=>{let a=L(0,.62,d),S=[-185,-34],H=[S[0]+190*Math.cos(a),S[1]-190*Math.sin(a)];return{hip:H,tor:Math.atan2(S[0]-H[0],H[1]-S[1]),f:[[150,0]],h:[-40,-8],kn:1}},
+bench:d=>({hip:[60,-150],tor:-Math.PI/2,f:[[215,0]],hs:mix([0,-168],[18,-52],d),eq:'bar',bench:1,kn:1,bend:1}),
+pullup:d=>{let y=L(-300,-430,d);return{hip:[0,y],tor:.03,f:[[-40,y+282]],h:[34,-660],eq:'rail',bend:1,flo:1}},
+walk:(d,ph)=>{let a=ph*2.6*Math.PI,f=o=>[Math.cos(a+o)*95,-Math.max(0,-Math.sin(a+o))*42];return{hip:[0,-272],tor:.06,f:[f(0),f(Math.PI)],arm:-Math.cos(a)*.5}},
+run:(d,ph)=>{let a=ph*4.4*Math.PI,f=o=>[Math.cos(a+o)*135-10,-Math.max(0,-Math.sin(a+o))*125];return{hip:[0,-262-Math.abs(Math.sin(a))*16],tor:.22,f:[f(0),f(Math.PI)],run:-Math.cos(a)*.8}},
+stand:()=>({hip:[0,-298],tor:0,f:[[0,0]],arm:.1})};
+function plate(x,y,r,co){X.beginPath();X.arc(x,y,r,0,7);X.fillStyle=co;X.fill();X.beginPath();X.arc(x,y,r*.62,0,7);X.lineWidth=6;X.strokeStyle=BK;X.stroke();X.beginPath();X.arc(x,y,r*.18,0,7);X.fillStyle=BK;X.fill()}
+function fig(m,x,y,k,d,ph,co,bad){let q=MV[m](d,ph,bad);X.save();X.translate(x,y);X.scale(k,k);
+ let H=q.hip,S=[H[0]+Math.sin(q.tor)*190,H[1]-Math.cos(q.tor)*190],hl=q.tor+(q.toe||q.knee?-.12:0),hd=[S[0]+Math.sin(hl)*66+(Math.abs(q.tor)<.9?8:0),S[1]-Math.cos(hl)*66];
+ if(q.wall){X.fillStyle=GR;X.fillRect(q.wall-24,-480,24,480)}
+ if(q.bench){rr(-180,-118,300,26,10,GR);X.fillStyle=GR;X.fillRect(-150,-95,18,95);X.fillRect(70,-95,18,95)}
+ if(q.eq=='rail'){rr(-150,-672,330,20,10,'#8B9096')}
+ let legs=[...q.f].map((f,i)=>({f,i})).reverse();
+ legs.forEach(({f,i})=>{let[K,F]=q.knee?[q.knee,f]:ik(H,f,150,150,-1),c2=i?'#A9A69F':co;
+  if(q.toe)ln([F,[F[0]+10,F[1]+14]],34,c2);else if(!q.knee)ln([[F[0]-14,F[1]+(q.flo?6:4)],[F[0]+58,F[1]+(q.flo?18:4)]],34,c2);ln([H,K,F],i?48:54,c2)});
+ let gA=v=>[S[0]+Math.sin(v)*88,S[1]+Math.cos(v)*88],E,W;
+ if(q.arm!=null){E=gA(q.arm);W=[E[0]+Math.sin(q.arm+.12)*85,E[1]+Math.cos(q.arm+.12)*85]}
+ else if(q.run!=null){E=gA(q.run);W=[E[0]+Math.sin(q.run+1.6)*80,E[1]+Math.cos(q.run+1.6)*80]}
+ else if(q.ua!=null){E=[S[0]+Math.sin(q.ua)*88,S[1]-Math.cos(q.ua)*88];W=[E[0]+Math.sin(q.fa)*85,E[1]-Math.cos(q.fa)*85]}
+ else if(q.fore){E=[S[0],-10];W=[S[0]+88,-10]}
+ else{let h=q.hang?[S[0],S[1]+170]:q.hs?[S[0]+q.hs[0],S[1]+q.hs[1]]:q.h;[E,W]=ik(S,h,88,86,q.bend||-1)}
+ ln([H,S],74,co);X.beginPath();X.arc(...hd,48,0,7);X.fillStyle=co;X.fill();
+ if(q.eq=='bar')plate(W[0],W[1],74,'#8B9096');
+ ln([S,E,W],36,bad?OR:AC);
+ if(q.eq=='db'){rr(W[0]-46,W[1]-26,92,52,12,'#8B9096');rr(W[0]-20,W[1]-14,40,28,6,BK)}
+ if(q.eq=='kb'){rr(W[0]-34,W[1]-16,68,84,26,'#8B9096')}
+ X.restore();return q}
+const FIGB={pushup:[545,1090,1.5],kneepushup:[500,1090,1.6],plank:[545,1080,1.5],climber:[545,1090,1.5],bridge:[545,1080,1.6],bench:[500,1130,1.45],pullup:[540,1240,1.1],hinge:[545,1170,1.35],row:[520,1170,1.35],press:[540,1150,1.05]};
+function tick(x,y,ok,p,r=52){if(p<=0)return;X.save();X.translate(x,y);X.scale(bk(p),bk(p));X.beginPath();X.arc(0,0,r,0,7);X.fillStyle=ok?AC:OR;X.fill();ok?check(0,0,r*.5,r*.24,BK):cross(0,0,r*.38,r*.24,BK);X.restore()}
+function head(v,t,s,y=385){if(v.nr==null&&!v.titel)return;let x=110;if(v.nr!=null){let p=bk(P(t,s.start,.3));X.save();X.translate(190,y);X.scale(p,p);rr(-80,-90,160,180,24,AC);T(v.nr,0,5,150,BK);X.restore();x=305}
+ if(v.titel){let sz=fit(v.titel,v.nr!=null?690:860,v.nr!=null?118:130);T(v.titel,v.nr!=null?x:540,y+6,sz,CR,{al:v.nr!=null?'left':'center',a:P(t,s.start+.1,.2)})}}
+// ---------- Bildtypen ----------
+const SC={
+// große Wörter, erscheinen im Sprechtakt
+text(t,s,v){let z=v.zeilen.map(a=>typeof a=='string'?{s:a}:a),mx=v.max||300,sz=z.map(a=>fit(a.s,900,mx)),gap=1.12,tot=sz.reduce((a,b)=>a+b*gap,0),k=Math.min(1,900/tot),y=745-tot*k/2;
+ z.forEach((a,i)=>{let h=sz[i]*k,yy=y+h*gap/2,w=when(s,a,i,z.length);if(i==0&&s.i==0)w=-1;let p=P(t,w,.16);y+=h*gap;if(p<=0)return;let c2=v.inv?(a.c=='or'?'#8A2300':BK):col(a.c);T(a.s,540,yy,h,c2,{s:L(1.45,1,eo(p)),a:p,r:a.r||0});
+  if(a.weg){let q=eo(P(t,at(s,a.weg),.25));if(q>0){X.font=`${h}px Anton`;let wd=X.measureText(a.s).width/2+25;ln([[540-wd,yy+8],[540-wd+2*wd*q,yy+8]],h*.13,OR)}}})},
+// Zahl zählt hoch oder runter
+zahl(t,s,v){head(v,t,s);let a=v.k?at(s,v.k):s.start+.2,q=io(P(t,s.start,Math.max(.5,a-s.start+.2))),dec=v.dez||0,n=L(v.von||0,v.bis,q).toFixed(dec).replace('.',','),full=(v.vor||'')+Number(v.bis).toFixed(dec).replace('.',',')+(v.nach||''),sz=fit(full,880,560),p=P(t,a+.1,.25);
+ T((v.vor||'')+n+(v.nach||''),540,700,sz*(1+.07*Math.sin(p*Math.PI)),q>=1?col(v.c||'ac'):CR);if(v.unter)T(v.unter,540,1090,fit(v.unter,860,150),CR,{a:P(t,v.k2?at(s,v.k2):a,.25)})},
+balken(t,s,v){head(v,t,s);let mx=Math.max(...v.werte.map(b=>b.v)),n=v.werte.length,w=Math.min(230,760/n-30);ln([[100,1180],[980,1180]],8,GR);v.werte.forEach((b,i)=>{let p=io(P(t,when(s,b,i,n),.6)),x=540+(i-(n-1)/2)*(w+70),h=b.v/mx*(v.titel?480:620)*p;if(p>0){rr(x-w/2,1176-h,w,h,Math.min(12,h/2),col(b.c||'cr'));let tx=v.ohne?'':(b.vor||'')+(b.v*p).toFixed(v.dez||0).replace('.',',')+(b.nach||'');T(tx,x,1176-h-70,Math.min(120,fit(tx,w+50,120)),col(b.c||'cr'));T(b.l,x,1236,fit(b.l,w+55,56),CR,{a:p})}})},
+liste(t,s,v){head(v,t,s);let n=v.punkte.length,h=Math.min(170,(v.titel||v.nr?680:850)/n-20),y0=(v.titel||v.nr!=null?540:320)+((v.titel||v.nr!=null?690:900)-n*(h+20))/2;v.punkte.forEach((b,i)=>{let p=P(t,when(s,b,i,n),.25);if(p<=0)return;let y=y0+i*(h+20),x=L(200,0,eo(p));X.save();X.globalAlpha=p;X.translate(x,0);rr(90,y,900,h,24,DK);let tx=140;if(b.e){T(b.e,175,y+h/2+4,h*.56,CR,{f:'Noto Color Emoji'});tx=260}else if(b.ok!=null){tick(170,y+h/2,b.ok,1,h*.28);tx=250}else{T(i+1,165,y+h/2+4,h*.62,AC);tx=230}
+ let r=b.r?(X.font='100px Anton',230):0;T(b.s,tx,y+h/2+4,fit(b.s,950-tx-r,h*.52),CR,{al:'left'});if(b.r)T(b.r,955,y+h/2+4,fit(b.r,210,h*.5),AC,{al:'right'});X.restore()})},
+// zwei Karten: falsch gegen richtig
+vs(t,s,v){head(v,t,s);[v.a,v.b].forEach((b,i)=>{let p=P(t,when(s,b,i,2),.25);if(p<=0)return;let y=v.titel?510+i*365:300+i*470,h=v.titel?335:430,ok=b.ok??!!i;X.save();X.globalAlpha=p;X.translate(L(i?250:-250,0,eo(p)),0);rr(90,y,900,h,32,DK,ok?AC:OR);let r=720,cx=460;if(b.e)T(b.e,225,y+h/2+6,150,CR,{f:'Noto Color Emoji'});let l=b.s.split('|'),w=b.e?480:650,zs=Math.min(...l.map(q=>fit(q,w,l.length>1?130:170)));l.forEach((q,j)=>T(q,b.e?570:460,y+h/2+6+(j-(l.length-1)/2)*zs*1.12,zs,CR));tick(900,y+h/2,ok,P(t,when(s,b,i,2)+.25,.25),56);X.restore()})},
+// Übung mit Figur, Wiederholungszähler
+uebung(t,s,v){head(v,t,s,350);let[x,y,k]=FIGB[v.m]||[500,1145,1.2],a=v.k?at(s,v.k):s.start+.3,r=v.tempo||1.7,ph=t-a,d=ph<0?0:.5-.5*Math.cos(ph/r*2*Math.PI);if(v.halt!=null)d=v.halt*io(P(t,a,.6));ln([[90,y+22*k],[990,y+22*k]],8,GR);fig(v.m,x,y,k,d,Math.max(0,ph),CR,v.falsch);
+ if(v.falsch!=null)tick(900,560,!v.falsch,P(t,s.start+.2,.25),70);if(v.wdh){let n=ph<0?0:Math.min(v.wdh,Math.floor(ph/r+.5));T(n,900,600,190,n>=v.wdh?AC:CR,{a:P(t,a-.1,.15)})}
+ if(v.tipp){let p=bk(P(t,v.k2?at(s,v.k2):s.start+.5,.3));if(p>0){X.save();X.translate(540,Math.min(1298,y+22*k+85));X.scale(p,p);let z=fit(v.tipp,800,74);X.font=z+'px Anton';let w=X.measureText(v.tipp).width+70;rr(-w/2,-58,w,116,18,v.falsch?OR:AC);T(v.tipp,0,4,z,BK);X.restore()}}},
+woche(t,s,v){head(v,t,s);['MO','DI','MI','DO','FR','SA','SO'].forEach((d,i)=>{let b=v.tage[i]||{},w=b.k?at(s,b.k):v.k?at(s,v.k)+i*.12:s.start+.2+i*.12,p=P(t,s.start+i*.05,.2),q=P(t,w,.25),y=(v.titel?500:330)+i*(v.titel?104:122),h=v.titel?90:106;X.globalAlpha=p;rr(100,y,880,h,18,DK);if(b.s&&q>0){X.globalAlpha=q;rr(100,y,L(150,880,eo(q)),h,18,b.c?col(b.c):AC);T(b.s,300,y+h/2+4,fit(b.s,640,h*.62),BK,{al:'left'})}X.globalAlpha=p;T(d,185,y+h/2+4,h*.6,b.s&&q>0?BK:'#7D8388');X.globalAlpha=1})},
+// große Emojis mit Beschriftung (2 bis 6 Stück)
+emoji(t,s,v){head(v,t,s);let n=v.teile.length;if(n==1){let b=v.teile[0],p=bk(P(t,when(s,b,0,1),.3));if(p>0){X.save();X.translate(540,v.titel?800:700);X.scale(p,p);T(b.e,0,-90,400,CR,{f:'Noto Color Emoji'});T(b.l,0,240,fit(b.l,860,170),CR);if(b.r)T(b.r,0,380,fit(b.r,800,90),AC);X.restore()}return}let c=n<=3?1:2,R=Math.ceil(n/c),H=v.titel?760:930,y0=v.titel?500:320,h=H/R;v.teile.forEach((b,i)=>{let p=bk(P(t,when(s,b,i,n),.3));if(p<=0)return;let y=y0+h*(Math.floor(i/c)+.5);X.save();if(c==1){X.translate(540,y);X.scale(p,p);let e=Math.min(210,h*.7),z=fit(b.l,640,h*.42);T(b.e,-330,0,e,CR,{f:'Noto Color Emoji'});T(b.l,-190,-(b.r?h*.12:0),z,CR,{al:'left'});if(b.r)T(b.r,-190,h*.23,fit(b.r,620,h*.24),AC,{al:'left'})}else{X.translate(305+(i%2)*470,y);X.scale(p,p);T(b.e,0,-h*.17,Math.min(200,h*.5),CR,{f:'Noto Color Emoji'});T(b.l,0,h*.22,fit(b.l,420,h*.2),CR);if(b.r)T(b.r,0,h*.41,fit(b.r,420,h*.15),AC)}X.restore()})},
+// Uhr läuft ab
+uhr(t,s,v){head(v,t,s);let a=v.k?at(s,v.k):s.start+.3,q=io(P(t,a,Math.max(.8,s.end-a-.7))),y=v.titel?840:740,r=v.titel?290:340;X.beginPath();X.arc(540,y,r,0,7);X.lineWidth=54;X.strokeStyle=DK;X.stroke();if(q>0){X.beginPath();X.arc(540,y,r,-Math.PI/2,-Math.PI/2+q*(v.anteil||1)*2*Math.PI);X.strokeStyle=AC;X.lineCap='butt';X.stroke()}T(Math.round(L(v.von||0,v.bis,q)),540,y-30,r*.85,CR);T(v.einheit,540,y+r*.5,fit(v.einheit,r*1.2,84),AC)},
+// Verlaufskurven, Werte 0 bis 100
+kurve(t,s,v){head(v,t,s);let x0=130,x1=950,y1=1180,h=v.titel?590:760;ln([[x0,y1-h],[x0,y1],[x1,y1]],8,GR);v.linien.forEach((b,i)=>{let p=io(P(t,when(s,b,i,v.linien.length),1.3));if(p<=0)return;let f=u=>{let q=u*(b.w.length-1),j=Math.min(b.w.length-2,Math.floor(q)),z=q-j;z=z*z*(3-2*z);return L(b.w[j],b.w[j+1],z)},pt=[];for(let u=0;u<=p;u+=.01)pt.push([L(x0+20,x1-20,u),y1-20-f(u)/100*(h-60)]);if(pt.length>1)ln(pt,20,col(b.c||'ac'));let e=pt.at(-1);X.beginPath();X.arc(...e,24,0,7);X.fillStyle=col(b.c||'ac');X.fill();T(b.l,b.lx??540,b.ly??(y1-h+60+i*90),70,col(b.c||'ac'),{a:P(p,.5,.3)})});if(v.unten)T(v.unten,540,1240,56,CR)},
+// n von m Feldern
+felder(t,s,v){head(v,t,s);let c=v.spalten||6,R=Math.ceil(v.von/c),w=Math.min(870/c,(v.titel||v.nr!=null?680:880)/R*1.4),h=Math.min(w,(v.titel||v.nr!=null?680:880)/R),x0=540-w*c/2,y0=(v.titel||v.nr!=null?510:320),a=v.k?at(s,v.k):s.start+.4,q=v.n*io(P(t,s.start,Math.max(.5,a-s.start+.3)));for(let i=0;i<v.von;i++){let x=x0+(i%c)*w,y=y0+Math.floor(i/c)*h,p=cl(q-i);rr(x+6,y+6,w-12,h-12,14,DK);if(p>0){X.save();X.translate(x+w/2,y+h/2);X.scale(bk(p),bk(p));rr(-w/2+6,-h/2+6,w-12,h-12,14,col(v.c||'ac'));X.restore()}}if(v.unter){let p=bk(P(t,a+.2,.3));if(p>0){X.save();X.translate(540,y0+R*h/2);X.rotate(-.04);X.scale(p,p);let z=fit(v.unter,800,150);X.font=z+'px Anton';let W=X.measureText(v.unter).width+90;rr(-W/2,-z*.75,W,z*1.5,22,CR);T(v.unter,0,5,z,BK);X.restore()}}},
+// Schluss: Kommentarfrage, dann Folgen-Aufruf mit Logo
+schluss(t,s,v){X.fillStyle=AC;X.fillRect(0,0,1080,1920);let z=at(s,v.k);if(t<z){let p=bk(P(t,s.start+.05,.3)),n=Math.ceil(P(t,s.start+.3,.7)*v.kommentar.length);X.save();X.translate(540,700);X.scale(p,p);rr(-430,-190,860,340,60,BK);X.beginPath();X.moveTo(-290,140);X.lineTo(-130,140);X.lineTo(-320,270);X.fillStyle=BK;X.fill();let sz=fit(v.kommentar,720,190);T(v.kommentar.slice(0,n),-360,-15,sz,CR,{al:'left'});X.restore()}else{let p=eo(P(t,z,.6));logo(540,560,.8,BK,p);let l=v.ende.split('|'),h=Math.min(...l.map(q=>fit(q,880,170)));l.forEach((q,i)=>T(q,540,1060+(i-(l.length-1)/2)*h*1.15,h,BK,{a:P(t,z+.15,.2)}))}}
+};
+function bg(t){X.globalAlpha=1;X.fillStyle=BK;X.fillRect(0,0,1080,1920);let th=TL.thema,F='#16191B';
+ if(th=='Motivation')for(let i=0;i<4;i++){let y=2300-((t*90+i*640)%2560),x=130+i*280,w=64;X.fillStyle=F;X.fillRect(x-32,y+90,w,330);X.beginPath();X.moveTo(x,y);X.lineTo(x+80,y+96);X.lineTo(x-80,y+96);X.fill()}
+ else if(th=='Disziplin'){for(let i=-2;i<12;i++){let y=((i*200+t*40)%2400)-200;X.save();X.translate(540,y);X.rotate(-.3);X.fillStyle=F;X.fillRect(-900,0,1800,70);X.restore()}}
+ else if(th=='Ernährung'){for(let i=0;i<9;i++){X.beginPath();X.arc(120+(i%3)*420+Math.sin(t*.4+i)*40,250+Math.floor(i/3)*680+Math.cos(t*.5+i*2)*40,130+30*Math.sin(t*.7+i),0,7);X.fillStyle=F;X.fill()}}
+ else if(th=='Übungen'){for(let i=0;i<7;i++){X.beginPath();X.arc(540,760,((i*220+t*70)%1540),0,7);X.lineWidth=36;X.strokeStyle=F;X.stroke()}}
+ else{for(let i=0;i<5;i++){let y=2050-((t*55+i*460)%2300),x=i%2?840:240;X.save();X.translate(x,y);X.rotate(t*.3+i);X.beginPath();X.arc(0,0,190,0,7);X.lineWidth=60;X.strokeStyle=F;X.stroke();X.beginPath();X.arc(0,0,60,0,7);X.fillStyle=F;X.fill();X.restore()}}}
+function draw(t){bg(t);let s=TL.scenes.findLast(s=>t>=s.start-.06)||TL.scenes[0],v=s.bild,flash=v.typ=='schluss'||v.inv;
+ if(v.inv){X.fillStyle=AC;X.fillRect(0,0,1080,1920)}
+ X.save();let q=eo(P(t,s.start-.06,.18));if(s.i&&v.typ!='schluss')X.translate(0,(1-q)*70);if(!SC[v.typ])throw Error('Unbekannter Bildtyp '+v.typ);SC[v.typ](t,s,v);X.restore();
+ // Serienname
+ let lab=TL.thema.toUpperCase()+' #'+TL.nr;X.font='58px Anton';let w=X.measureText(lab).width+56;rr(540-w/2,150,w,88,16,flash?BK:AC);T(lab,540,197,58,flash?AC:BK);
+ // Untertitel
+ let ch=CH.findLast(k=>t>=k[0].a-.04);if(ch&&t<ch.at(-1).b+.45){X.font='74px IB';let sp=20,ws=ch.map(w=>X.measureText(w.w).width),tot=ws.reduce((a,b)=>a+b)+sp*(ch.length-1),f=Math.min(1,860/tot),x=520-tot/2;X.save();X.translate(520,1405);X.scale(f,f);X.translate(-520,0);ch.forEach((w,i)=>{let on=t>=w.a-.03&&(t<w.b||i==ch.length-1);T(w.w,x,0,74,flash?(on?BK:'rgba(16,18,20,.5)'):(on?AC:CR),{al:'left',f:'IB'});x+=ws[i]+sp});X.restore()}
+ if(TL.quelle&&v.quelle)T('Quelle: '+TL.quelle,520,1490,28,flash?BK:'#8B9096',{f:'IB',mw:880})}
+window.go=t=>{draw(t);return c.toDataURL('image/jpeg',.92)};
+const sr=document.createElement('script');sr.src='file://'+new URLSearchParams(location.search).get('d')+'/tl.js';sr.onload=async()=>{TL=window.DATA;AC=ACC[TL.thema]||LI;TL.scenes.forEach((s,i)=>{s.i=i;let cur=[];s.words.forEach((w,j)=>{cur.push(w);let n=s.words[j+1],len=cur.reduce((x,y)=>x+y.w.length+1,0);if(w.end||!n||len+n.w.length>19){CH.push(cur);cur=[]}})});await Promise.all(['50px Anton','50px IB'].map(f=>document.fonts.load(f)));await document.fonts.load('50px "Noto Color Emoji"');T('💪',-500,-500,100,CR,{f:'Noto Color Emoji'});window.ready=1};document.head.append(sr);
+</script>
