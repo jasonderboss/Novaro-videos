@@ -1,15 +1,16 @@
-{"zeiten":{"06":["Motivation","Disziplin"],"13":["Ernährung","Übungen"],"19":["Gym","Übungen"]},
-"_":"Je Uhrzeit wechseln sich die Themen tageweise ab. fertig = gebaut, wartet auf Uhrzeit. gepostet = erledigt, nie erneut posten.",
+{"zeiten":{"06":["Motivation","Disziplin"],"13":["Ernährung","Übungen"],"19":["Übungen","Gym"]},
+"_":"Je Uhrzeit wechseln sich die Themen tageweise ab (gerade Kalendertage: zweites Thema, ungerade: erstes). fertig = gebaut, wartet auf Uhrzeit. gepostet = erledigt, nie erneut posten.",
 "fertig":[
-{"id":"gym-01-leichte-gewichte","fuer":"2026-12-29 19"},
 {"id":"disziplin-01-21-minuten","fuer":"2026-12-30 06"},
-{"id":"uebungen-01-kniebeuge","fuer":"2026-12-30 13"}],
+{"id":"uebungen-01-kniebeuge","fuer":"2026-12-30 13"},
+{"id":"gym-02-muskelkater","fuer":"2026-12-30 19"}],
 "gepostet":[{"id":"novaro-01-66-tage","am":"2026-12-28 20:48","video_id":"7724444018603527463"},
 {"id":"motivation-01-fuenf-minuten","am":"2026-12-29 05:56","video_id":"7724585055556881697"},
-{"id":"ernaehrung-01-proteinpulver","am":"2026-12-29 12:56","video_id":"7724693510565137697"}],
+{"id":"ernaehrung-01-proteinpulver","am":"2026-12-29 12:56","video_id":"7724693510565137697"},
+{"id":"gym-01-leichte-gewichte","am":"2026-12-29 18:56","video_id":"7724786253475876135"}],
 "ideen":{
 "Disziplin":["Nie zweimal auslassen","Wenn-dann-Pläne","Handy raus aus dem Schlafzimmer"],
 "Motivation":["Vergleich dich nur mit deinem Zettel","Nach der Pause wieder anfangen"],
 "Übungen":["Liegestütz von null auf zehn","Plank: warum 20 saubere Sekunden reichen","Ganzkörper mit 5 Übungen ohne Geräte"],
 "Ernährung":["Wie viel trinken wirklich","Ballaststoffe","Frühstück: Pflicht oder Mythos"],
-"Gym":["Erster Tag im Gym: 5 Übungen","Drei Anfängerfehler (Skript 5 im Videoplan)","Wie lange Pause zwischen Sätzen","Muskelkater ist kein Beweis"]}}
+"Gym":["Erster Tag im Gym: 5 Übungen","Drei Anfängerfehler (Skript 5 im Videoplan)","Wie lange Pause zwischen Sätzen","Cardio killt Muskeln? Mythos prüfen"]}}

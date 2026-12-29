@@ -29,7 +29,7 @@ Jede Szene hat `sag` (gesprochen, jeder Satz endet mit . ? ! oder :) und `bild`.
 Farben `c`: ac (Themenfarbe) cr or bk gr. `nr` + `titel` = nummerierte Überschrift.
 
 ## Regeln für Inhalte
-- Erkenntnis 29.12.: Zuschauer springen im Schnitt nach 2 bis 4 Sekunden ab. Deshalb erste Szene mit Bewegung oder Bild ab Sekunde 0 (nicht nur Text), ein Irrtum oder Fehler, den viele von sich kennen, und in Sekunde 3 bis 6 sagen, was man am Ende davon hat.
+- Erkenntnis 29.12.: Zuschauer springen im Schnitt nach 2 bis 4 Sekunden ab. Deshalb erste Szene mit Bewegung oder Bild ab Sekunde 0 (nicht nur Text), ein Irrtum oder Fehler, den viele von sich kennen, und in Sekunde 3 bis 6 sagen, was man am Ende davon hat. Mythos-Einstieg (Proteinpulver) hielt am 29.12. am längsten: 7,1 s gegen 2,2 s bei Motivation.
 - Erste Szene: höchstens 8 Wörter, überraschend, sofort verständlich. Alle 3 bis 5 Sekunden ein neues Bild, Bildtypen abwechseln.
 - Jedes Video braucht eine andere Kernaussage und einen anderen Aufbau als die letzten zehn.
 - Zahlen und Studien nur mit geöffneter, verlässlicher Quelle (DGE, RKI, WHO, gesund.bund.de, Fachartikel). Nichts erfinden, keine erfundenen Erfahrungen oder Zitate.

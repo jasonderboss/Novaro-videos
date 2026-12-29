@@ -1,0 +1,16 @@
+{"id":"gym-02-muskelkater","tempo":1.0,"thema":"Gym","nr":2,"quelle":"Apotheken Umschau, Muskelkater (Stand 04/2026)",
+"text":"Muskelkater: gutes Zeichen oder Mythos? Wie lange war deiner? 👇 Gym #3 kommt. #muskelkater #gym #krafttraining #muskelaufbau #mythos",
+"szenen":[
+{"sag":"Kein Muskelkater? Dann war dein Training umsonst. Falsch.","bild":{"typ":"uebung","m":"walk","titel":"KEIN MUSKELKATER?","tempo":1.7,"tipp":"NICHT UMSONST","k2":"falsch"}},
+{"sag":"Gleich erfährst du, woran du gutes Training wirklich erkennst. Und wann Schmerz gefährlich ist.","bild":{"typ":"vs","titel":"GLEICH","a":{"e":"📈","s":"GUTES|ZEICHEN","ok":true,"k":"woran"},"b":{"e":"🚨","s":"WARN-|ZEICHEN","ok":false,"k":"gefährlich"}}},
+{"sag":"Muskelkater heißt: winzige Risse in den Muskelfasern. Meist, weil etwas ungewohnt war.","bild":{"typ":"text","zeilen":["WINZIGE",{"s":"RISSE","k":"risse","c":"or"},{"s":"UNGEWOHNT","k":"ungewohnt"}]}},
+{"sag":"Vor allem beim Ablassen. Also wenn der Muskel bremst.","bild":{"typ":"uebung","m":"curl","titel":"BEIM ABLASSEN","tempo":2.2,"tipp":"LANGSAM RUNTER","k2":"bremst","quelle":true}},
+{"sag":"Er sagt dir also: Das war neu. Er sagt nicht: Das war gut.","bild":{"typ":"vs","titel":"ER SAGT DIR","a":{"e":"🆕","s":"DAS WAR NEU","ok":true,"k":"neu"},"b":{"e":"🏆","s":"DAS WAR GUT","ok":false,"k":"nicht"}}},
+{"sag":"Muskeln wachsen auch ohne Schmerzen. Laut Studien sogar etwas besser.","bild":{"typ":"text","inv":true,"zeilen":["WACHSEN",{"s":"GEHT AUCH","k":"auch"},{"s":"OHNE SCHMERZ","k":"schmerzen"}],"quelle":true}},
+{"sag":"Und Milchsäure? Alter Mythos. Die ist längst weg, wenn es am nächsten Tag wehtut.","bild":{"typ":"emoji","teile":[{"e":"🧪","l":"MILCHSÄURE?","r":"ALTER MYTHOS","k":"milchsäure"}],"quelle":true}},
+{"sag":"Am schlimmsten ist es nach ein bis drei Tagen. Nach spätestens einer Woche ist es meistens vorbei.","bild":{"typ":"kurve","quelle":true,"titel":"SO LÄUFT ES AB","unten":"1 WOCHE","linien":[{"w":[5,45,90,80,45,20,8,3],"l":"SCHMERZ","c":"ac","lx":760,"ly":720,"k":"schlimmsten"}]}},
+{"sag":"Was hilft? Lockere Bewegung. Dehnen verhindert ihn nicht zuverlässig.","bild":{"typ":"liste","quelle":true,"titel":"WAS HILFT?","punkte":[{"ok":true,"s":"LOCKER BEWEGEN","k":"lockere"},{"ok":false,"s":"DEHNEN","k":"dehnen"}]}},
+{"sag":"Und weiter trainieren? Den müden Muskel schonst du, bis der Schmerz klar nachlässt.","bild":{"typ":"uebung","m":"row","titel":"WEITER TRAINIEREN?","tipp":"ERST SCHONEN","k2":"schonst","tempo":1.8,"quelle":true}},
+{"sag":"Gutes Training erkennst du daran: mehr Gewicht, mehr Wiederholungen oder sauberere Technik als letzten Monat.","bild":{"typ":"liste","titel":"GUTES TRAINING","punkte":[{"e":"🏋️","s":"MEHR GEWICHT","k":"gewicht"},{"e":"🔁","s":"MEHR WIEDERHOLUNGEN","k":"wiederholungen"},{"e":"🎯","s":"BESSERE TECHNIK","k":"technik"}]}},
+{"sag":"Vorsicht bei plötzlichem, stechendem Schmerz, starker Schwellung oder dunklem Urin. Dann ab zum Arzt.","bild":{"typ":"liste","titel":"AB ZUM ARZT","punkte":[{"e":"⚡","s":"PLÖTZLICHER SCHMERZ","k":"plötzlichem"},{"e":"🎈","s":"SCHWELLUNG","k":"schwellung"},{"e":"🚨","s":"DUNKLER URIN","k":"dunklem"}],"quelle":true}},
+{"sag":"Wie lange war dein schlimmster Muskelkater? Schreib die Tage rein. Und folge für {Gym|Dschimm} Nummer {3|drei}.","bild":{"typ":"schluss","kommentar":"5 Tage 😅","k":"folge","ende":"FOLGE FÜR|GYM #3"}}]}
