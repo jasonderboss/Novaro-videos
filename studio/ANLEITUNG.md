@@ -19,7 +19,7 @@ Jede Szene hat `sag` (gesprochen, jeder Satz endet mit . ? ! oder :) und `bild`.
 - `liste`: `titel,punkte:[{s,e|ok,r,k}]` (e Emoji, ok Haken/Kreuz, r Wert rechts), höchstens 5
 - `vs`: `titel,a,b` je `{s,e,ok,k}`, `|` = Zeilenumbruch
 - `uebung`: `m,titel,nr,k,tempo,wdh,tipp,k2,falsch,halt`
-  m: squat goblet barsquat wallsit lunge pushup kneepushup plank climber hinge row press curl bridge bench pullup walk run stand
+  m: squat goblet barsquat wallsit lunge pushup kneepushup plank climber hinge row press curl bridge bench pullup walk run stand; squatknie (Knie weit vor); Fehlerbilder squatheel (Ferse hoch), squatround (Rundrücken); front = Kniebeuge von vorn (`falsch:true` = Knie nach innen); `zehen:true` zeichnet die Zehenlinie
 - `woche`: `titel,k,tage:[7 x {s,k,c}]`
 - `emoji`: `titel,teile:[{e,l,r,k}]`, 1 bis 6 Stück
 - `uhr`: `titel,von,bis,einheit,anteil,k`
@@ -29,6 +29,7 @@ Jede Szene hat `sag` (gesprochen, jeder Satz endet mit . ? ! oder :) und `bild`.
 Farben `c`: ac (Themenfarbe) cr or bk gr. `nr` + `titel` = nummerierte Überschrift.
 
 ## Regeln für Inhalte
+- Erkenntnis 29.12.: Zuschauer springen im Schnitt nach 2 bis 4 Sekunden ab. Deshalb erste Szene mit Bewegung oder Bild ab Sekunde 0 (nicht nur Text), ein Irrtum oder Fehler, den viele von sich kennen, und in Sekunde 3 bis 6 sagen, was man am Ende davon hat.
 - Erste Szene: höchstens 8 Wörter, überraschend, sofort verständlich. Alle 3 bis 5 Sekunden ein neues Bild, Bildtypen abwechseln.
 - Jedes Video braucht eine andere Kernaussage und einen anderen Aufbau als die letzten zehn.
 - Zahlen und Studien nur mit geöffneter, verlässlicher Quelle (DGE, RKI, WHO, gesund.bund.de, Fachartikel). Nichts erfinden, keine erfundenen Erfahrungen oder Zitate.

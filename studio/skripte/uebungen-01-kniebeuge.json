@@ -1,0 +1,17 @@
+{"id":"uebungen-01-kniebeuge","tempo":1.0,"thema":"Übungen","nr":1,"quelle":"Schwäbischer Turnerbund, Übung des Monats 02/2026",
+"text":"Welcher Fehler war deiner: 1, 2 oder 3? 👇 Übungen #2 kommt. #kniebeuge #squats #übungen #fitness #homeworkout",
+"szenen":[
+{"sag":"Knie nie über die Zehen? Falsch.","bild":{"typ":"uebung","m":"squatknie","titel":"KNIE ÜBER DIE ZEHEN?","zehen":true,"tempo":1.9,"tipp":"IST ERLAUBT","k2":"falsch"}},
+{"sag":"Drei andere Fehler machen deine Kniebeuge kaputt. Den dritten sieht fast niemand selbst.","bild":{"typ":"liste","titel":"DIE ECHTEN FEHLER","punkte":[{"ok":false,"s":"FEHLER 1","k":"drei"},{"ok":false,"s":"FEHLER 2","k":"fehler"},{"ok":false,"s":"SIEHT KEINER","k":"dritten"}]}},
+{"sag":"Die Knie dürfen nach vorn wandern, solange deine Technik sauber ist.","bild":{"typ":"vs","a":{"e":"🦵","s":"KNIE NACH|VORN","ok":true,"k":"knie"},"b":{"e":"🧱","s":"UNSAUBERE|TECHNIK","ok":false,"k":"technik"}}},
+{"sag":"Fehler {1|eins}: Deine Fersen heben ab.","bild":{"typ":"uebung","quelle":true,"m":"squatheel","nr":1,"titel":"FERSEN HOCH","falsch":true,"tempo":1.8}},
+{"sag":"Besser: Drück den ganzen Fuß in den Boden. Geh nur so tief, wie die Fersen unten bleiben.","bild":{"typ":"uebung","m":"squat","nr":1,"titel":"GANZER FUSS","falsch":false,"tempo":2.2,"tipp":"FERSEN BLEIBEN UNTEN","k2":"geh"}},
+{"sag":"Fehler {2|zwei}: Dein Rücken wird rund.","bild":{"typ":"uebung","quelle":true,"m":"squatround","nr":2,"titel":"RUNDER RÜCKEN","falsch":true,"tempo":1.8}},
+{"sag":"Besser: Brust raus, Blick nach vorn. Und schieb die Hüfte nach hinten, als wäre da ein Stuhl.","bild":{"typ":"uebung","m":"squat","nr":2,"titel":"BRUST RAUS","falsch":false,"tempo":2.2,"tipp":"WIE AUF EINEN STUHL","k2":"schieb"}},
+{"sag":"Fehler {3|drei}: Deine Knie fallen nach innen. Das merkst du nur von vorn.","bild":{"typ":"uebung","quelle":true,"m":"front","nr":3,"titel":"KNIE NACH INNEN","falsch":true,"tempo":1.8}},
+{"sag":"Besser: Schieb die Knie aktiv nach außen. Sie zeigen dahin, wo deine Fußspitzen hinzeigen.","bild":{"typ":"uebung","m":"front","nr":3,"titel":"KNIE RAUS","falsch":false,"tempo":2.2,"tipp":"RICHTUNG FUSSSPITZEN","k2":"zeigen"}},
+{"sag":"Mach den Test. Stell dein Handy auf und film dich einmal von der Seite und einmal von vorn.","bild":{"typ":"emoji","titel":"DER HANDY-TEST","teile":[{"e":"📱","l":"VON DER SEITE","r":"FERSEN UND RÜCKEN","k":"seite"},{"e":"🎥","l":"VON VORN","r":"KNIE","k":"vorn"}]}},
+{"sag":"Klappt es noch nicht? Setz dich auf einen echten Stuhl und steh wieder auf. Das ist die perfekte Übung für den Anfang.","bild":{"typ":"emoji","teile":[{"e":"🪑","l":"HINSETZEN","r":"AUFSTEHEN","k":"stuhl"}]}},
+{"sag":"Jetzt du: fünf Kniebeugen. Ich zähle mit.","bild":{"typ":"uebung","m":"squat","titel":"MACH MIT","tempo":0.9,"wdh":5,"k":"du"},"pause":2.4},
+{"sag":"Tut dir das Knie weh, geh weniger tief und lass es abklären.","bild":{"typ":"text","zeilen":[{"s":"SCHMERZEN?","c":"or"},{"s":"WENIGER TIEF","k":"weniger"},{"s":"ABKLÄREN","k":"abklären"}]}},
+{"sag":"Welcher Fehler war deiner? Eins, zwei oder drei? Folge für Übungen Nummer {2|zwei}.","bild":{"typ":"schluss","kommentar":"Fehler 3 😅","k":"folge","ende":"FOLGE FÜR|ÜBUNGEN #2"}}]}
