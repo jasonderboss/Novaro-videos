@@ -32,8 +32,9 @@ for i,s in enumerate(S['szenen']):
 D=cur
 # Ziel: über 61 s (Creator Rewards verlangt mehr als 1 Minute). Zu kurz -> einmal etwas langsamer sprechen.
 if D<61 and 'TEMPO' not in os.environ:
-  t=TEMPO*64.5/D
-  if t<=1.15:os.environ['TEMPO']=str(t);os.execv(sys.executable,[sys.executable]+sys.argv)
+  t=TEMPO*67/D
+  if t<=1.3:
+    t=min(t,1.12);os.environ['TEMPO']=str(t);os.execv(sys.executable,[sys.executable]+sys.argv)
 if not 61<=D<=90:sys.exit('LÄNGE %.1f s passt nicht (61 bis 90 s). Text im Skript ergänzen oder kürzen.'%D)
 y=np.zeros(int(D*SR)+SR//10,np.float32)
 for s,x in clips:i=int(s*SR);y[i:i+len(x)]+=x

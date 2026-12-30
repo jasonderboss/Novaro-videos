@@ -1,0 +1,15 @@
+{"id":"motivation-02-vorsatz","tempo":1.0,"thema":"Motivation","nr":2,"quelle":"Oscarsson et al. 2020, PLOS ONE (Selbstauskunft, 1.062 Teilnehmer)",
+"text":"Ein Wort entscheidet über deinen Vorsatz. Schreib deinen mit ICH WERDE 👇 Motivation #3 kommt. #vorsätze #silvester #neujahr #motivation #fitness",
+"szenen":[
+{"sag":"Dein Vorsatz kann an einem einzigen Wort scheitern.","bild":{"typ":"uebung","m":"run","titel":"VORSATZ GESCHEITERT?","tipp":"AN 1 WORT","k2":"einem","tempo":1.7}},
+{"sag":"Das Wort heißt: nicht. Nicht mehr naschen. Nicht mehr faul sein.","bild":{"typ":"liste","titel":"DAS WORT: „NICHT“","punkte":[{"ok":false,"s":"NICHT MEHR NASCHEN","k":"nicht/2"},{"ok":false,"s":"NICHT MEHR FAUL SEIN","k":"nicht/3"}]}},
+{"sag":"Forscher in Schweden haben über tausend Menschen mit Vorsätzen ein Jahr lang begleitet.","bild":{"typ":"zahl","quelle":true,"von":0,"bis":1062,"unter":"MENSCHEN, 1 JAHR","k":"tausend","k2":"jahr"}},
+{"sag":"Wer sich etwas verboten hat, war nach eigener Aussage zu {47 %|siebenundvierzig Prozent} erfolgreich. Wer etwas Neues anfangen wollte, zu {59 %|neunundfünfzig Prozent}.","bild":{"typ":"balken","quelle":true,"titel":"NACH EINEM JAHR","werte":[{"v":47,"l":"AUFHÖREN","nach":" %","c":"or","k":"47"},{"v":59,"l":"ANFANGEN","nach":" %","c":"ac","k":"59"}]}},
+{"sag":"Also dreh deinen Satz um. Drei Beispiele.","bild":{"typ":"text","inv":true,"zeilen":["DREH DEN",{"s":"SATZ UM","k":"satz"}]}},
+{"sag":"Statt: Ich esse nichts Süßes mehr. Sag: Ich esse jeden Tag Obst.","bild":{"typ":"vs","titel":"BEISPIEL 1","a":{"e":"🍫","s":"NIE MEHR|SÜSSES","ok":false,"k":"ich"},"b":{"e":"🍎","s":"JEDEN TAG|OBST","ok":true,"k":"obst"}}},
+{"sag":"Statt: Ich will nicht mehr so viel sitzen. Sag: Ich gehe nach dem Essen zehn Minuten raus.","bild":{"typ":"vs","titel":"BEISPIEL 2","a":{"e":"🛋️","s":"WENIGER|SITZEN","ok":false,"k":"ich"},"b":{"e":"🚶","s":"10 MINUTEN|RAUS","ok":true,"k":"gehe"}}},
+{"sag":"Statt: Ich will nicht mehr schwach sein. Sag: Ich mache montags und donnerstags Kniebeugen.","bild":{"typ":"uebung","m":"squat","titel":"MONTAG + DONNERSTAG","k":"ich/2","tempo":1.6,"tipp":"ICH MACHE …","k2":"mache"}},
+{"sag":"Merkst du den Unterschied? Ein Verbot sagt dir nur, was du lassen sollst. Ein Plan sagt dir, was du heute tust. Und genau das kannst du abhaken.","bild":{"typ":"vs","a":{"e":"🚫","s":"VERBOT","ok":false,"k":"verbot"},"b":{"e":"📝","s":"PLAN","ok":true,"k":"plan"}}},
+{"sag":"Heute ist der letzte Tag im Jahr. Nimm dein Handy und schreib genau einen Satz auf. Klein, konkret und mit einem festen Tag.","bild":{"typ":"emoji","titel":"HEUTE, 31. DEZEMBER","teile":[{"e":"📱","l":"EIN SATZ","r":"ICH WERDE …","k":"satz"}]}},
+{"sag":"Er fängt an mit: Ich werde.","bild":{"typ":"text","zeilen":["ICH",{"s":"WERDE","k":"werde","c":"ac"}],"max":420}},
+{"sag":"Schreib ihn hier in die Kommentare. In einem Jahr liest du ihn wieder. Und folge für Motivation Nummer {3|drei}.","bild":{"typ":"schluss","kommentar":"Ich werde …","k":"folge","ende":"FOLGE FÜR|MOTIVATION #3"}}]}
