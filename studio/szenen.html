@@ -33,6 +33,8 @@ wallsit:()=>({hip:[-140,-160],tor:0,f:[[10,0]],arm:1.2,wall:-190}),
 lunge:d=>({hip:mix([0,-268],[0,-165],d),tor:.03,f:[[118,0],[-128,-6]],arm:.15}),
 pushup:d=>{let q=line(L(172,62,d));return{hip:q.H,tor:q.tor,f:[[q.F[0],-6]],h:[222,0],toe:1,bend:1}},
 kneepushup:d=>{let sy=L(170,62,d),dx=Math.sqrt(335**2-sy*sy),K=[-100,-14],S=[K[0]+dx,-14-sy],H=[L(K[0],S[0],.43),L(K[1],S[1],.43)];return{hip:H,tor:Math.atan2(S[0]-H[0],H[1]-S[1]),knee:K,f:[[-225,-60]],h:[222,0],bend:1}},
+wallpush:d=>{let a=L(.2,.4,d),F=[-70,0];return{hip:[F[0]+300*Math.sin(a),-300*Math.cos(a)],tor:a,f:[F],h:[200,-425],bend:1,wand:222}},
+tablepush:d=>{let a=L(.84,1.02,d),F=[-215,-6];return{hip:[F[0]+300*Math.sin(a),F[1]-300*Math.cos(a)],tor:a,f:[F],h:[205,-172],bend:1,toe:1,tisch:1}},
 plank:(d,ph,bad)=>{let q=line(86,bad?48*d:Math.sin(ph*14)*2);return{hip:q.H,tor:q.tor,f:[[q.F[0],-6]],fore:1,toe:1}},
 climber:d=>{let q=line(168);return{hip:q.H,tor:q.tor,f:[[q.F[0],-6],mix([q.F[0],-6],[70,-40],d)],h:[222,0],toe:1}},
 hinge:d=>({hip:mix([0,-296],[-95,-262],d),tor:L(.02,1.25,d),f:[[0,0]],hang:1,eq:'bar'}),
@@ -51,6 +53,7 @@ function front(x,y,k,d,co,bad){X.save();X.translate(x,y);X.scale(k,k);let h=L(-2
 function fig(m,x,y,k,d,ph,co,bad){if(m=='front')return front(x,y,k,d,co,bad);let q=MV[m](d,ph,bad);X.save();X.translate(x,y);X.scale(k,k);
  let H=q.hip,S=[H[0]+Math.sin(q.tor)*190,H[1]-Math.cos(q.tor)*190],hl=q.tor+(q.toe||q.knee?-.12:0),hd=[S[0]+Math.sin(hl)*66+(Math.abs(q.tor)<.9?8:0),S[1]-Math.cos(hl)*66];
  if(q.wall){X.fillStyle=GR;X.fillRect(q.wall-24,-480,24,480)}
+ if(q.wand){X.fillStyle=GR;X.fillRect(q.wand,-620,26,642)}if(q.tisch){rr(150,-152,250,26,10,GR);X.fillStyle=GR;X.fillRect(175,-130,18,152);X.fillRect(357,-130,18,152)}
  if(q.bench){rr(-180,-118,300,26,10,GR);X.fillStyle=GR;X.fillRect(-150,-95,18,95);X.fillRect(70,-95,18,95)}
  if(q.eq=='rail'){rr(-150,-672,330,20,10,'#8B9096')}
  let legs=[...q.f].map((f,i)=>({f,i})).reverse();
@@ -68,7 +71,7 @@ function fig(m,x,y,k,d,ph,co,bad){if(m=='front')return front(x,y,k,d,co,bad);let
  if(q.eq=='db'){rr(W[0]-46,W[1]-26,92,52,12,'#8B9096');rr(W[0]-20,W[1]-14,40,28,6,BK)}
  if(q.eq=='kb'){rr(W[0]-34,W[1]-16,68,84,26,'#8B9096')}
  X.restore();return q}
-const FIGB={pushup:[545,1090,1.5],kneepushup:[500,1090,1.6],plank:[545,1080,1.5],climber:[545,1090,1.5],bridge:[545,1080,1.6],bench:[500,1130,1.45],pullup:[540,1240,1.1],hinge:[545,1170,1.35],row:[520,1170,1.35],press:[540,1150,1.05]};
+const FIGB={wallpush:[480,1160,1.15],tablepush:[470,1110,1.35],pushup:[545,1090,1.5],kneepushup:[500,1090,1.6],plank:[545,1080,1.5],climber:[545,1090,1.5],bridge:[545,1080,1.6],bench:[500,1130,1.45],pullup:[540,1240,1.1],hinge:[545,1170,1.35],row:[520,1170,1.35],press:[540,1150,1.05]};
 function tick(x,y,ok,p,r=52){if(p<=0)return;X.save();X.translate(x,y);X.scale(bk(p),bk(p));X.beginPath();X.arc(0,0,r,0,7);X.fillStyle=ok?AC:OR;X.fill();ok?check(0,0,r*.5,r*.24,BK):cross(0,0,r*.38,r*.24,BK);X.restore()}
 function head(v,t,s,y=385){if(v.nr==null&&!v.titel)return;let x=110;if(v.nr!=null){let p=bk(P(t,s.start,.3));X.save();X.translate(190,y);X.scale(p,p);rr(-80,-90,160,180,24,AC);T(v.nr,0,5,150,BK);X.restore();x=305}
  if(v.titel){let sz=fit(v.titel,v.nr!=null?690:860,v.nr!=null?118:130);T(v.titel,v.nr!=null?x:540,y+6,sz,CR,{al:v.nr!=null?'left':'center',a:s.i?P(t,s.start+.1,.2):1})}}

@@ -19,7 +19,7 @@ Jede Szene hat `sag` (gesprochen, jeder Satz endet mit . ? ! oder :) und `bild`.
 - `liste`: `titel,punkte:[{s,e|ok,r,k}]` (e Emoji, ok Haken/Kreuz, r Wert rechts), höchstens 5
 - `vs`: `titel,a,b` je `{s,e,ok,k}`, `|` = Zeilenumbruch
 - `uebung`: `m,titel,nr,k,tempo,wdh,tipp,k2,falsch,halt`
-  m: squat goblet barsquat wallsit lunge pushup kneepushup plank climber hinge row press curl bridge bench pullup walk run stand; squatknie (Knie weit vor); Fehlerbilder squatheel (Ferse hoch), squatround (Rundrücken); front = Kniebeuge von vorn (`falsch:true` = Knie nach innen); `zehen:true` zeichnet die Zehenlinie
+  m: squat goblet barsquat wallsit lunge pushup kneepushup wallpush tablepush plank climber hinge row press curl bridge bench pullup walk run stand; squatknie (Knie weit vor); Fehlerbilder squatheel (Ferse hoch), squatround (Rundrücken); front = Kniebeuge von vorn (`falsch:true` = Knie nach innen); `zehen:true` zeichnet die Zehenlinie
 - `woche`: `titel,k,tage:[7 x {s,k,c}]`
 - `emoji`: `titel,teile:[{e,l,r,k}]`, 1 bis 6 Stück
 - `uhr`: `titel,von,bis,einheit,anteil,k`

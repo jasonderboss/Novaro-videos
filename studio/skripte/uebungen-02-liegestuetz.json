@@ -1,0 +1,16 @@
+{"id":"uebungen-02-liegestuetz","tempo":1.03,"thema":"Übungen","nr":2,"quelle":"DAK-Gesundheit, Liegestütze: Das schaffst du auch",
+"text":"Auf welcher Stufe bist du: 1, 2, 3 oder 4? 👇 Übungen #3 kommt. #liegestütze #pushups #homeworkout #übungen #anfänger",
+"szenen":[
+{"sag":"Null Liegestütze? Dann fang nicht am Boden an.","bild":{"typ":"uebung","m":"pushup","titel":"0 LIEGESTÜTZE?","tempo":1.5,"tipp":"NICHT AM BODEN","k2":"nicht"}},
+{"sag":"Mit diesen vier Stufen schaffst du deinen ersten echten. Die meisten starten auf der falschen und geben dann auf.","bild":{"typ":"liste","titel":"4 STUFEN","punkte":[{"s":"WAND","k":"vier"},{"s":"TISCH","k":"stufen"},{"s":"BETTKANTE","k":"schaffst"},{"s":"BODEN","k":"ersten"}]}},
+{"sag":"Stufe {1|eins}: die Wand. Hände auf Schulterhöhe, Körper steif wie ein Brett.","bild":{"typ":"uebung","quelle":true,"m":"wallpush","nr":1,"titel":"WAND","tempo":2.0,"tipp":"STEIF WIE EIN BRETT","k2":"körper"}},
+{"sag":"Zu leicht? Geh mit den Füßen einen Schritt zurück.","bild":{"typ":"uebung","quelle":true,"m":"wallpush","nr":1,"titel":"SCHRITT ZURÜCK","tempo":1.6}},
+{"sag":"Stufe {2|zwei}: ein stabiler Tisch. Prüf vorher, dass er nicht wegrutscht.","bild":{"typ":"uebung","quelle":true,"m":"tablepush","nr":2,"titel":"TISCH","tempo":2.0,"tipp":"STEHT ER FEST?","k2":"prüf"}},
+{"sag":"Stufe {3|drei}: die Bettkante. Je niedriger, desto schwerer.","bild":{"typ":"balken","quelle":true,"ohne":true,"nr":3,"titel":"JE NIEDRIGER","werte":[{"v":20,"l":"WAND","k":"stufe"},{"v":50,"l":"TISCH","k":"die"},{"v":75,"l":"BETTKANTE","c":"ac","k":"bettkante"}]}},
+{"sag":"Stufe {4|vier}: der Boden. Drei Sekunden runter, eine Sekunde hoch.","bild":{"typ":"uebung","quelle":true,"m":"pushup","nr":4,"titel":"BODEN","tempo":2.6,"tipp":"3 SEK. RUNTER, 1 HOCH","k2":"drei"}},
+{"sag":"Und wann kommt die nächste Stufe? Wenn du drei Mal zehn schaffst.","bild":{"typ":"zahl","quelle":true,"von":0,"bis":10,"vor":"3 × ","unter":"DANN NÄCHSTE STUFE","k":"zehn","k2":"schaffst"}},
+{"sag":"Zwei Dinge gelten immer. Der Po hängt nicht durch. Und die Ellenbogen zeigen nach hinten, nicht zur Seite.","bild":{"typ":"liste","titel":"IMMER WICHTIG","punkte":[{"ok":false,"s":"PO HÄNGT DURCH","k":"po"},{"ok":true,"s":"ELLENBOGEN HINTEN","k":"ellenbogen"},{"ok":false,"s":"ELLENBOGEN ZUR SEITE","k":"seite"}]}},
+{"sag":"Spann Bauch und Po an, als würde dir gleich jemand auf den Bauch tippen. Dann bleibt dein Rücken von allein gerade.","bild":{"typ":"uebung","m":"plank","titel":"BAUCH UND PO FEST","k":"bauch","falsch":false,"tipp":"RÜCKEN GERADE","k2":"rücken"}},
+{"sag":"So sieht deine Woche aus: Montag, Mittwoch und Freitag, jeweils drei Runden. Dazwischen ist Pause.","bild":{"typ":"woche","titel":"DEIN PLAN","tage":[{"s":"3 RUNDEN","k":"montag"},{},{"s":"3 RUNDEN","k":"mittwoch"},{},{"s":"3 RUNDEN","k":"freitag"},{},{}]}},
+{"sag":"Probier es gleich aus. Such dir eine Wand und mach fünf mit mir.","bild":{"typ":"uebung","m":"wallpush","titel":"MACH MIT","tempo":0.95,"wdh":5,"k":"wand"},"pause":2.6},
+{"sag":"Auf welcher Stufe bist du? Schreib die Zahl rein. Und folge für Übungen Nummer {3|drei}.","bild":{"typ":"schluss","kommentar":"Stufe 2 💪","k":"folge","ende":"FOLGE FÜR|ÜBUNGEN #3"}}]}
