@@ -3,7 +3,7 @@
 "fertig":[
 {"id":"motivation-02-vorsatz","fuer":"2026-12-31 06"},
 {"id":"ernaehrung-02-spaet-essen","fuer":"2026-12-31 13"},
-{"id":"uebungen-02-liegestuetz","fuer":"2026-12-31 19"}],
+{"id":"uebungen-02-bankdruecken","fuer":"2026-12-31 19"}],
 "gepostet":[{"id":"novaro-01-66-tage","am":"2026-12-28 20:48","video_id":"7724444018603527463"},
 {"id":"motivation-01-fuenf-minuten","am":"2026-12-29 05:56","video_id":"7724585055556881697"},
 {"id":"ernaehrung-01-proteinpulver","am":"2026-12-29 12:56","video_id":"7724693510565137697"},
@@ -14,6 +14,6 @@
 "ideen":{
 "Disziplin":["Nie zweimal auslassen","Wenn-dann-Pläne","Handy raus aus dem Schlafzimmer"],
 "Motivation":["Vergleich dich nur mit deinem Zettel","Nach der Pause wieder anfangen"],
-"Übungen":["Plank: warum 20 saubere Sekunden reichen","Ganzkörper mit 5 Übungen ohne Geräte"],
+"Übungen":["Kreuzheben (in #2 angekündigt, also #3)", "Kniebeuge mit Langhantel", "Klimmzug", "Schulterdrücken", "Langhantelrudern","Schrägbankdrücken"],
 "Ernährung":["Wie viel trinken wirklich","Ballaststoffe","Frühstück: Pflicht oder Mythos"],
 "Gym":["Erster Tag im Gym: 5 Übungen","Drei Anfängerfehler (Skript 5 im Videoplan)","Wie lange Pause zwischen Sätzen","Cardio killt Muskeln? Mythos prüfen"]}}

@@ -1,8 +1,8 @@
-{"id":"motivation-02-vorsatz","tempo":1.0,"thema":"Motivation","nr":2,"quelle":"Oscarsson et al. 2020, PLOS ONE (Selbstauskunft, 1.062 Teilnehmer)",
-"text":"Ein Wort entscheidet über deinen Vorsatz. Schreib deinen mit ICH WERDE 👇 Motivation #3 kommt. #vorsätze #silvester #neujahr #motivation #fitness",
+{"id": "motivation-02-vorsatz", "tempo": 1.0, "thema": "Motivation", "nr": 2, "quelle": "Oscarsson et al. 2020, PLOS ONE (Selbstauskunft, 1.062 Teilnehmer)", "text": "Fängt dein Vorsatz mit NIE WIEDER an? Schreib ihn um: ICH WERDE … 👇 Motivation #3 kommt. #vorsätze #silvester #neujahr #motivation #fitness",
 "szenen":[
-{"sag":"Dein Vorsatz kann an einem einzigen Wort scheitern.","bild":{"typ":"uebung","m":"run","titel":"VORSATZ GESCHEITERT?","tipp":"AN 1 WORT","k2":"einem","tempo":1.7}},
-{"sag":"Das Wort heißt: nicht. Nicht mehr naschen. Nicht mehr faul sein.","bild":{"typ":"liste","titel":"DAS WORT: „NICHT“","punkte":[{"ok":false,"s":"NICHT MEHR NASCHEN","k":"nicht/2"},{"ok":false,"s":"NICHT MEHR FAUL SEIN","k":"nicht/3"}]}},
+{"sag":"Dein Vorsatz ist falsch formuliert. Wetten?","bild":{"typ":"hook","takte":[{"zeilen":["DEIN","VORSATZ","2027"],"bg":"ac","stempel":{"s":"FALSCH!","k":"falsch","c":"or"}},{"zeilen":["WETTEN?"],"e":"🤝","bg":"cr","k":"wetten"}]}},
+{"sag":"Er fängt so an: Nie wieder. Nie wieder naschen. Nie wieder faul sein.","bild":{"typ":"hook","takte":[{"zeilen":["NIE","WIEDER"],"bg":"or"},{"zeilen":["NIE WIEDER","NASCHEN"],"e":"🍫","bg":"cr","k":"nie/2"},{"zeilen":["NIE WIEDER","FAUL SEIN"],"e":"🛋️","bg":"ac","k":"nie/3"}]}},
+{"sag":"Genau da liegt das Problem. Und du löst es heute mit einem einzigen Satz.","bild":{"typ":"text","zeilen":["1 SATZ",{"s":"LÖST ES","k":"löst","c":"ac"}]}},
 {"sag":"Forscher in Schweden haben über tausend Menschen mit Vorsätzen ein Jahr lang begleitet.","bild":{"typ":"zahl","quelle":true,"von":0,"bis":1062,"unter":"MENSCHEN, 1 JAHR","k":"tausend","k2":"jahr"}},
 {"sag":"Wer sich etwas verboten hat, war nach eigener Aussage zu {47 %|siebenundvierzig Prozent} erfolgreich. Wer etwas Neues anfangen wollte, zu {59 %|neunundfünfzig Prozent}.","bild":{"typ":"balken","quelle":true,"titel":"NACH EINEM JAHR","werte":[{"v":47,"l":"AUFHÖREN","nach":" %","c":"or","k":"47"},{"v":59,"l":"ANFANGEN","nach":" %","c":"ac","k":"59"}]}},
 {"sag":"Also dreh deinen Satz um. Drei Beispiele.","bild":{"typ":"text","inv":true,"zeilen":["DREH DEN",{"s":"SATZ UM","k":"satz"}]}},

@@ -3,7 +3,7 @@
 // Zeichnet jedes Bild zum Zeitpunkt t. Die Bildtypen stehen unten in SC, Beschreibung in ANLEITUNG.md.
 const X=c.getContext('2d',{alpha:false}),BK='#101214',CR='#F4F1EA',OR='#FF5A1F',LI='#D8FF2E',GR='#3A3E42',DK='#1D2023';
 const ACC={Motivation:LI,Disziplin:'#FF9F1C','Ernährung':'#5BE58A','Übungen':'#4CC9FF',Gym:'#FF4D6D'};
-let TL,AC=LI,CH=[];
+let TL,AC=LI,CH=[],ARM=null;
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),P=(t,a,d)=>cl((t-a)/d),eo=x=>1-(1-x)**3,io=x=>x<.5?4*x**3:1-(2-2*x)**3/2,bk=x=>x<=0?0:x>=1?1:1+2.7*(x-1)**3+1.7*(x-1)**2,L=(a,b,x)=>a+(b-a)*x;
 const col=k=>({ac:AC,cr:CR,or:OR,bk:BK,gr:'#7D8388'}[k]||CR);
 const norm=s=>s.toLowerCase().replace(/[^a-zäöüß0-9]/g,'');
@@ -42,7 +42,7 @@ row:d=>({hip:[-88,-262],tor:1.12,f:[[0,0]],hs:mix([0,168],[-70,72],d),eq:'db',be
 press:d=>({hip:[0,-298],tor:0,f:[[0,0]],hs:mix([62,-14],[8,-170],d),eq:'db'}),
 curl:d=>({hip:[0,-298],tor:.02,f:[[0,0]],ua:3.05,fa:L(2.95,.45,d),eq:'db'}),
 bridge:d=>{let a=L(0,.62,d),S=[-185,-34],H=[S[0]+190*Math.cos(a),S[1]-190*Math.sin(a)];return{hip:H,tor:Math.atan2(S[0]-H[0],H[1]-S[1]),f:[[150,0]],h:[-40,-8],kn:1}},
-bench:d=>({hip:[60,-150],tor:-Math.PI/2,f:[[215,0]],hs:mix([0,-168],[18,-52],d),eq:'bar',bench:1,kn:1,bend:1}),
+bench:d=>({hip:[60,-150],tor:-Math.PI/2,f:[[215,0]],hs:mix([6,-172],[70,-62],d),el:mix([22,-86],[74,14],d),eq:'bar',bench:1,kn:1,bend:1}),
 pullup:d=>{let y=L(-300,-430,d);return{hip:[0,y],tor:.03,f:[[-40,y+282]],h:[34,-660],eq:'rail',bend:1,flo:1}},
 walk:(d,ph)=>{let a=ph*2.6*Math.PI,f=o=>[Math.cos(a+o)*95,-Math.max(0,-Math.sin(a+o))*42];return{hip:[0,-272],tor:.06,f:[f(0),f(Math.PI)],arm:-Math.cos(a)*.5}},
 run:(d,ph)=>{let a=ph*4.4*Math.PI,f=o=>[Math.cos(a+o)*135-10,-Math.max(0,-Math.sin(a+o))*125];return{hip:[0,-262-Math.abs(Math.sin(a))*16],tor:.22,f:[f(0),f(Math.PI)],run:-Math.cos(a)*.8}},
@@ -50,33 +50,53 @@ stand:()=>({hip:[0,-298],tor:0,f:[[0,0]],arm:.1})};
 function plate(x,y,r,co){X.beginPath();X.arc(x,y,r,0,7);X.fillStyle=co;X.fill();X.beginPath();X.arc(x,y,r*.62,0,7);X.lineWidth=6;X.strokeStyle=BK;X.stroke();X.beginPath();X.arc(x,y,r*.18,0,7);X.fillStyle=BK;X.fill()}
 // Kniebeuge von vorn, bad = Knie fallen nach innen
 function front(x,y,k,d,co,bad){X.save();X.translate(x,y);X.scale(k,k);let h=L(-298,-195,d),ky=L(-150,-128,d);[-1,1].forEach(z=>{let kn=[z*L(68,bad?22:122,d),ky];ln([[z*34,h],kn,[z*80,-6]],52,co);ln([[z*78,2],[z*100,4]],34,co);X.beginPath();X.arc(kn[0],kn[1],20,0,7);X.fillStyle=bad?OR:AC;X.fill()});ln([[-28,h-10],[-34,h-170],[34,h-170],[28,h-10]],62,co);X.beginPath();X.arc(0,h-262,48,0,7);X.fillStyle=co;X.fill();[-1,1].forEach(z=>ln([[z*70,h-168],[z*92,h-90],[-z*20,h-110]],34,bad?OR:AC));X.restore()}
-function fig(m,x,y,k,d,ph,co,bad){if(m=='front')return front(x,y,k,d,co,bad);let q=MV[m](d,ph,bad);X.save();X.translate(x,y);X.scale(k,k);
+// Nahansichten ohne Bodenlinie: benchtop (Bankdrücken von oben), blades (Schulterblätter von hinten), wrist (Handgelenk)
+const SP={benchtop(d,co,bad){let a=bad?1.5:.88,ac=ARM||(bad?OR:AC),st='#8B9096';rr(-66,-255,132,480,22,GR);
+  if(d>.5){X.save();X.globalAlpha*=.45*P(d,.5,.4);X.fillStyle=ac;[-1,1].forEach(z=>{X.beginPath();X.moveTo(z*80,-100);z>0?X.arc(80,-100,150,Math.PI/2-a,Math.PI/2):X.arc(-80,-100,150,Math.PI/2,Math.PI/2+a);X.closePath();X.fill()});X.restore()}
+  [-1,1].forEach(z=>ln([[z*38,150],[z*120,205],[z*128,262]],58,co));X.beginPath();X.moveTo(-84,-118);X.lineTo(84,-118);X.lineTo(58,150);X.lineTo(-58,150);X.closePath();X.fillStyle=co;X.fill();X.lineWidth=36;X.lineJoin='round';X.strokeStyle=co;X.stroke();X.beginPath();X.arc(0,-196,50,0,7);X.fill();
+  let hx=80+125*Math.sin(a),by=L(-70,-100+125*Math.cos(a),d);
+  [-1,1].forEach(z=>{let S=[z*80,-100],W=[z*hx,by],M=[(S[0]+W[0])/2,(S[1]+W[1])/2],E=mix(M,W,d);ln([S,E,W],42,ac)});
+  ln([[-325,by],[325,by]],16,st);[-1,1].forEach(z=>{rr(z*262-16,by-105,32,210,10,st);rr(z*300-14,by-78,28,156,10,st);X.beginPath();X.arc(z*hx,by,27,0,7);X.fillStyle=ac;X.fill()});
+},
+ blades(d,co,bad){let ac=ARM||(bad?OR:AC),q=bad?.12*d:d;X.beginPath();X.moveTo(-150,-150);X.lineTo(150,-150);X.lineTo(95,215);X.lineTo(-95,215);X.closePath();X.fillStyle=X.strokeStyle=co;X.fill();X.lineWidth=70;X.lineJoin='round';X.stroke();X.beginPath();X.arc(0,-290,72,0,7);X.fill();ln([[0,-240],[0,-170]],70,co);[-1,1].forEach(z=>ln([[z*172,-150],[z*225,30],[z*232,190]],58,co));ln([[0,-150],[0,210]],8,GR);
+  [-1,1].forEach(z=>{let x=z*L(112,58,q),y=L(-62,-22,q);X.beginPath();X.moveTo(x-z*34,y-72);X.lineTo(x+z*44,y-58);X.lineTo(x-z*18,y+82);X.closePath();X.fillStyle=X.strokeStyle=ac;X.fill();X.lineWidth=18;X.stroke();if(!bad){X.globalAlpha=.9;let ax=z*150;ln([[ax,130],[ax-z*56,130]],12,BK);ln([[ax-z*34,108],[ax-z*56,130],[ax-z*34,152]],12,BK);X.globalAlpha=1}})},
+ wrist(d,co,bad){let a=bad?-L(.15,1.05,d):0,ac=ARM||(bad?OR:AC);X.save();X.setLineDash([22,18]);X.lineWidth=8;X.strokeStyle=bad?OR:AC;X.beginPath();X.moveTo(0,40);X.lineTo(0,-235);X.stroke();X.restore();ln([[0,265],[0,60]],92,co);X.save();X.translate(0,50);X.rotate(a);ln([[-10,0],[-46,-150]],74,co);plate(4,-112,46,'#8B9096');ln([[-46,-160],[8,-184],[66,-150],[70,-102]],40,ac);ln([[0,-34],[62,-52]],38,ac);X.restore()}};
+function fig(m,x,y,k,d,ph,co,bad){if(SP[m]){X.save();X.translate(x,y);X.scale(k,k);SP[m](d,co,bad);X.restore();return}if(m=='front')return front(x,y,k,d,co,bad);let q=MV[m](d,ph,bad);X.save();X.translate(x,y);X.scale(k,k);
  let H=q.hip,S=[H[0]+Math.sin(q.tor)*190,H[1]-Math.cos(q.tor)*190],hl=q.tor+(q.toe||q.knee?-.12:0),hd=[S[0]+Math.sin(hl)*66+(Math.abs(q.tor)<.9?8:0),S[1]-Math.cos(hl)*66];
  if(q.wall){X.fillStyle=GR;X.fillRect(q.wall-24,-480,24,480)}
  if(q.wand){X.fillStyle=GR;X.fillRect(q.wand,-620,26,642)}if(q.tisch){rr(150,-152,250,26,10,GR);X.fillStyle=GR;X.fillRect(175,-130,18,152);X.fillRect(357,-130,18,152)}
  if(q.bench){rr(-180,-118,300,26,10,GR);X.fillStyle=GR;X.fillRect(-150,-95,18,95);X.fillRect(70,-95,18,95)}
  if(q.eq=='rail'){rr(-150,-672,330,20,10,'#8B9096')}
  let legs=[...q.f].map((f,i)=>({f,i})).reverse();
- legs.forEach(({f,i})=>{let[K,F]=q.knee?[q.knee,f]:ik(H,f,150,150,-1),c2=i?'#A9A69F':co;
+ legs.forEach(({f,i})=>{let[K,F]=q.knee?[q.knee,f]:ik(H,f,150,150,-1),c2=i?(co==BK?GR:'#A9A69F'):co;
   if(q.toe)ln([F,[F[0]+10,F[1]+14]],34,c2);else if(q.heel)ln([[F[0]-10,F[1]+4],[62,4]],34,c2);else if(!q.knee)ln([[F[0]-14,F[1]+(q.flo?6:4)],[F[0]+58,F[1]+(q.flo?18:4)]],34,c2);ln([H,K,F],i?48:54,c2)});
  let gA=v=>[S[0]+Math.sin(v)*88,S[1]+Math.cos(v)*88],E,W;
  if(q.arm!=null){E=gA(q.arm);W=[E[0]+Math.sin(q.arm+.12)*85,E[1]+Math.cos(q.arm+.12)*85]}
  else if(q.run!=null){E=gA(q.run);W=[E[0]+Math.sin(q.run+1.6)*80,E[1]+Math.cos(q.run+1.6)*80]}
  else if(q.ua!=null){E=[S[0]+Math.sin(q.ua)*88,S[1]-Math.cos(q.ua)*88];W=[E[0]+Math.sin(q.fa)*85,E[1]-Math.cos(q.fa)*85]}
  else if(q.fore){E=[S[0],-10];W=[S[0]+88,-10]}
- else{let h=q.hang?[S[0],S[1]+170]:q.hs?[S[0]+q.hs[0],S[1]+q.hs[1]]:q.h;[E,W]=ik(S,h,88,86,q.bend||-1)}
+ else{let h=q.hang?[S[0],S[1]+170]:q.hs?[S[0]+q.hs[0],S[1]+q.hs[1]]:q.h;[E,W]=q.el?[[S[0]+q.el[0],S[1]+q.el[1]],h]:ik(S,h,88,86,q.bend||-1)}
  if(q.round){let nx=-Math.cos(q.tor),ny=-Math.sin(q.tor);X.beginPath();X.moveTo(...H);X.quadraticCurveTo((H[0]+S[0])/2+nx*q.round*1.6,(H[1]+S[1])/2+ny*q.round*1.6,...S);X.lineWidth=74;X.strokeStyle=co;X.lineCap='round';X.stroke()}else ln([H,S],74,co);X.beginPath();X.arc(...hd,48,0,7);X.fillStyle=co;X.fill();
  if(q.eq=='bar')plate(W[0],W[1],74,'#8B9096');
- ln([S,E,W],36,bad?OR:AC);
+ ln([S,E,W],36,ARM||(bad?OR:AC));
  if(q.eq=='db'){rr(W[0]-46,W[1]-26,92,52,12,'#8B9096');rr(W[0]-20,W[1]-14,40,28,6,BK)}
  if(q.eq=='kb'){rr(W[0]-34,W[1]-16,68,84,26,'#8B9096')}
  X.restore();return q}
-const FIGB={wallpush:[480,1160,1.15],tablepush:[470,1110,1.35],pushup:[545,1090,1.5],kneepushup:[500,1090,1.6],plank:[545,1080,1.5],climber:[545,1090,1.5],bridge:[545,1080,1.6],bench:[500,1130,1.45],pullup:[540,1240,1.1],hinge:[545,1170,1.35],row:[520,1170,1.35],press:[540,1150,1.05]};
+const FIGB={benchtop:[540,850,1.4],blades:[540,870,1.25],wrist:[570,850,1.5],wallpush:[480,1160,1.15],tablepush:[470,1110,1.35],pushup:[545,1090,1.5],kneepushup:[500,1090,1.6],plank:[545,1080,1.5],climber:[545,1090,1.5],bridge:[545,1080,1.6],bench:[500,1130,1.45],pullup:[540,1240,1.1],hinge:[545,1170,1.35],row:[520,1170,1.35],press:[540,1150,1.05]};
 function tick(x,y,ok,p,r=52){if(p<=0)return;X.save();X.translate(x,y);X.scale(bk(p),bk(p));X.beginPath();X.arc(0,0,r,0,7);X.fillStyle=ok?AC:OR;X.fill();ok?check(0,0,r*.5,r*.24,BK):cross(0,0,r*.38,r*.24,BK);X.restore()}
 function head(v,t,s,y=385){if(v.nr==null&&!v.titel)return;let x=110;if(v.nr!=null){let p=bk(P(t,s.start,.3));X.save();X.translate(190,y);X.scale(p,p);rr(-80,-90,160,180,24,AC);T(v.nr,0,5,150,BK);X.restore();x=305}
  if(v.titel){let sz=fit(v.titel,v.nr!=null?690:860,v.nr!=null?118:130);T(v.titel,v.nr!=null?x:540,y+6,sz,CR,{al:v.nr!=null?'left':'center',a:s.i?P(t,s.start+.1,.2):1})}}
 // ---------- Bildtypen ----------
 const SC={
+// Einstieg: volle Farbflächen, harte Schnitte im Sprechtakt, Stempel
+hook(t,s,v){let ts=v.takte.map((b,i)=>i?at(s,b.k):s.start-.06),i=ts.findLastIndex(a=>t>=a);if(i<0)i=0;let b=v.takte[i],a=ts[i],e=ts[i+1]||s.end,g=b.bg||['ac','cr','or'][i%3],ink=g=='bk'?CR:BK,u=t-a,p=s.i||i?eo(P(t,a,.16)):1,sh=(s.i||i?1:.6)*24*Math.exp(-Math.max(0,u)*11);
+ X.fillStyle=col(g);X.fillRect(0,0,1080,1920);X.save();X.translate(540+Math.sin(u*75)*sh,760+Math.cos(u*62)*sh);let z=L(1.35,1,p)*(1+.05*P(t,a,Math.max(.6,e-a)));X.scale(z,z);X.translate(-540,-760);
+ let vis=b.e||b.m,top=vis?315:290,H=vis?(b.zeilen.length>1?430:290):940,l=b.zeilen,zs=l.map(q=>fit(q,900,vis?260:400)),tot=zs.reduce((x,y)=>x+y*1.1,0),k=Math.min(1,H/tot),y=top+(H-tot*k)/2;
+ l.forEach((q,j)=>{let h=zs[j]*k;T(q,540,y+h*.58,h,b.c&&j==l.length-1?col(b.c):ink);y+=h*1.1});
+ if(b.e)T(b.e,540,985,430,ink,{f:'Noto Color Emoji',r:Math.sin(u*7)*.09});
+ if(b.m){let[x,yy,kk]=FIGB[b.m]||[500,1145,1.2],rp=b.tempo||1.1,d=b.halt!=null?b.halt+.05*Math.sin(u*40):.5-.5*Math.cos((u+.1)/rp*2*Math.PI);if(!SP[b.m])ln([[90,yy+22*kk],[990,yy+22*kk]],10,ink);ARM=g=='ac'?CR:g=='bk'?AC:OR;if(g=='or')ARM=CR;if(SP[b.m]){yy+=60;kk*=.92}fig(b.m,x,yy,kk,d,Math.max(0,u),ink,b.falsch);ARM=null}
+ X.restore();
+ if(b.stempel){let w=at(s,b.stempel.k),q=P(t,w,.14);if(q>0){let j=16*Math.exp(-(t-w)*10);X.save();X.translate(540+Math.sin(t*80)*j,b.stempel.y||790);X.rotate(-.13);X.scale(L(2.6,1,eo(q)),L(2.6,1,eo(q)));X.globalAlpha=q;let n=fit(b.stempel.s,800,270);X.font=n+'px Anton';let W=X.measureText(b.stempel.s).width+90;rr(-W/2,-n*.68,W,n*1.36,26,BK);T(b.stempel.s,0,n*.05,n,b.stempel.c?col(b.stempel.c):CR);X.restore()}}},
 // große Wörter, erscheinen im Sprechtakt
 text(t,s,v){let z=v.zeilen.map(a=>typeof a=='string'?{s:a}:a),mx=v.max||300,sz=z.map(a=>fit(a.s,900,mx)),gap=1.12,tot=sz.reduce((a,b)=>a+b*gap,0),k=Math.min(1,900/tot),y=745-tot*k/2;
  z.forEach((a,i)=>{let h=sz[i]*k,yy=y+h*gap/2,w=when(s,a,i,z.length);if(i==0&&s.i==0)w=-1;let p=P(t,w,.16);y+=h*gap;if(p<=0)return;let c2=v.inv?(a.c=='or'?'#8A2300':BK):col(a.c);T(a.s,540,yy,h,c2,{s:L(1.45,1,eo(p)),a:p,r:a.r||0});
@@ -90,9 +110,9 @@ liste(t,s,v){head(v,t,s);let n=v.punkte.length,h=Math.min(170,(v.titel||v.nr?680
 // zwei Karten: falsch gegen richtig
 vs(t,s,v){head(v,t,s);[v.a,v.b].forEach((b,i)=>{let p=P(t,when(s,b,i,2),.25);if(p<=0)return;let y=v.titel?510+i*365:300+i*470,h=v.titel?335:430,ok=b.ok??!!i;X.save();X.globalAlpha=p;X.translate(L(i?250:-250,0,eo(p)),0);rr(90,y,900,h,32,DK,ok?AC:OR);let r=720,cx=460;if(b.e)T(b.e,225,y+h/2+6,150,CR,{f:'Noto Color Emoji'});let l=b.s.split('|'),w=b.e?480:650,zs=Math.min(...l.map(q=>fit(q,w,l.length>1?115:170)));l.forEach((q,j)=>T(q,b.e?570:460,y+h/2+6+(j-(l.length-1)/2)*zs*1.12,zs,CR));tick(900,y+h/2,ok,P(t,when(s,b,i,2)+.25,.25),56);X.restore()})},
 // Übung mit Figur, Wiederholungszähler
-uebung(t,s,v){head(v,t,s,350);let[x,y,k]=FIGB[v.m]||[500,1145,1.2],a=v.k?at(s,v.k):s.start+.3,r=v.tempo||1.7,ph=t-a,d=ph<0?0:.5-.5*Math.cos(ph/r*2*Math.PI);if(v.halt!=null)d=v.halt*io(P(t,a,.6));ln([[90,y+22*k],[990,y+22*k]],8,GR);if(v.zehen){X.save();X.setLineDash([26,20]);X.lineWidth=8;X.strokeStyle=OR;X.beginPath();X.moveTo(x+76*k,y+10);X.lineTo(x+76*k,y-330*k);X.stroke();X.restore()}fig(v.m,x,y,k,d,Math.max(0,ph),CR,v.falsch);
+uebung(t,s,v){head(v,t,s,350);let[x,y,k]=FIGB[v.m]||[500,1145,1.2],a=v.k?at(s,v.k):s.start+.3,r=v.tempo||1.7,ph=t-a,d=ph<0?0:.5-.5*Math.cos(ph/r*2*Math.PI);if(v.halt!=null)d=v.halt*io(P(t,a,.6));if(!SP[v.m])ln([[90,y+22*k],[990,y+22*k]],8,GR);if(v.zehen){X.save();X.setLineDash([26,20]);X.lineWidth=8;X.strokeStyle=OR;X.beginPath();X.moveTo(x+76*k,y+10);X.lineTo(x+76*k,y-330*k);X.stroke();X.restore()}fig(v.m,x,y,k,d,Math.max(0,ph),CR,v.falsch);
  if(v.falsch!=null)tick(900,560,!v.falsch,P(t,s.start+.2,.25),70);if(v.wdh){let n=ph<0?0:Math.min(v.wdh,Math.floor(ph/r+.5));T(n,900,600,190,n>=v.wdh?AC:CR,{a:P(t,a-.1,.15)})}
- if(v.tipp){let p=bk(P(t,v.k2?at(s,v.k2):s.start+.5,.3));if(p>0){X.save();X.translate(540,Math.min(1298,y+22*k+85));X.scale(p,p);let z=fit(v.tipp,800,74);X.font=z+'px Anton';let w=X.measureText(v.tipp).width+70;rr(-w/2,-58,w,116,18,v.falsch?OR:AC);T(v.tipp,0,4,z,BK);X.restore()}}},
+ if(v.tipp){let p=bk(P(t,v.k2?at(s,v.k2):s.start+.5,.3));if(p>0){X.save();X.translate(540,SP[v.m]?1290:Math.min(1298,y+22*k+85));X.scale(p,p);let z=fit(v.tipp,800,74);X.font=z+'px Anton';let w=X.measureText(v.tipp).width+70;rr(-w/2,-58,w,116,18,v.falsch?OR:AC);T(v.tipp,0,4,z,BK);X.restore()}}},
 woche(t,s,v){head(v,t,s);['MO','DI','MI','DO','FR','SA','SO'].forEach((d,i)=>{let b=v.tage[i]||{},w=b.k?at(s,b.k):v.k?at(s,v.k)+i*.12:s.start+.2+i*.12,p=P(t,s.start+i*.05,.2),q=P(t,w,.25),y=(v.titel?500:330)+i*(v.titel?104:122),h=v.titel?90:106;X.globalAlpha=p;rr(100,y,880,h,18,DK);if(b.s&&q>0){X.globalAlpha=q;rr(100,y,L(150,880,eo(q)),h,18,b.c?col(b.c):AC);T(b.s,300,y+h/2+4,fit(b.s,640,h*.62),BK,{al:'left'})}X.globalAlpha=p;T(d,185,y+h/2+4,h*.6,b.s&&q>0?BK:'#7D8388');X.globalAlpha=1})},
 // große Emojis mit Beschriftung (2 bis 6 Stück)
 emoji(t,s,v){head(v,t,s);let n=v.teile.length;if(n==1){let b=v.teile[0],p=bk(P(t,when(s,b,0,1),.3));if(p>0){X.save();X.translate(540,v.titel?800:700);X.scale(p,p);T(b.e,0,-90,400,CR,{f:'Noto Color Emoji'});T(b.l,0,240,fit(b.l,860,170),CR);if(b.r)T(b.r,0,380,fit(b.r,800,90),AC);X.restore()}return}let c=n<=3?1:2,R=Math.ceil(n/c),H=v.titel?760:930,y0=v.titel?500:320,h=H/R;v.teile.forEach((b,i)=>{let p=bk(P(t,when(s,b,i,n),.3));if(p<=0)return;let y=y0+h*(Math.floor(i/c)+.5);X.save();if(c==1){X.translate(540,y);X.scale(p,p);let e=Math.min(210,h*.7),z=fit(b.l,640,h*.42);T(b.e,-330,0,e,CR,{f:'Noto Color Emoji'});T(b.l,-190,-(b.r?h*.12:0),z,CR,{al:'left'});if(b.r)T(b.r,-190,h*.23,fit(b.r,620,h*.24),AC,{al:'left'})}else{X.translate(305+(i%2)*470,y);X.scale(p,p);T(b.e,0,-h*.17,Math.min(200,h*.5),CR,{f:'Noto Color Emoji'});T(b.l,0,h*.22,fit(b.l,420,h*.2),CR);if(b.r)T(b.r,0,h*.41,fit(b.r,420,h*.15),AC)}X.restore()})},
@@ -111,7 +131,7 @@ function bg(t){X.globalAlpha=1;X.fillStyle=BK;X.fillRect(0,0,1080,1920);let th=T
  else if(th=='Ernährung'){for(let i=0;i<9;i++){X.beginPath();X.arc(120+(i%3)*420+Math.sin(t*.4+i)*40,250+Math.floor(i/3)*680+Math.cos(t*.5+i*2)*40,130+30*Math.sin(t*.7+i),0,7);X.fillStyle=F;X.fill()}}
  else if(th=='Übungen'){for(let i=0;i<7;i++){X.beginPath();X.arc(540,760,((i*220+t*70)%1540),0,7);X.lineWidth=36;X.strokeStyle=F;X.stroke()}}
  else{for(let i=0;i<5;i++){let y=2050-((t*55+i*460)%2300),x=i%2?840:240;X.save();X.translate(x,y);X.rotate(t*.3+i);X.beginPath();X.arc(0,0,190,0,7);X.lineWidth=60;X.strokeStyle=F;X.stroke();X.beginPath();X.arc(0,0,60,0,7);X.fillStyle=F;X.fill();X.restore()}}}
-function draw(t){bg(t);let s=TL.scenes.findLast(s=>t>=s.start-.06)||TL.scenes[0],v=s.bild,flash=v.typ=='schluss'||v.inv;
+function draw(t){bg(t);let s=TL.scenes.findLast(s=>t>=s.start-.06)||TL.scenes[0],v=s.bild,flash=v.typ=='schluss'||v.inv||v.typ=='hook'&&(v.takte.findLast((b,i)=>!i||t>=at(s,b.k))||{}).bg!='bk';
  if(v.inv){X.fillStyle=AC;X.fillRect(0,0,1080,1920)}
  X.save();let q=eo(P(t,s.start-.06,.18));if(s.i&&v.typ!='schluss')X.translate(0,(1-q)*70);if(!SC[v.typ])throw Error('Unbekannter Bildtyp '+v.typ);SC[v.typ](t,s,v);X.restore();
  // Serienname

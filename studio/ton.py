@@ -57,6 +57,21 @@ h=tt(.05);hat=nz(len(h))*np.exp(-h*90);c=tt(.2);clap=nz(len(c))*np.exp(-c*22)
 KP=[[0,1,2,3],[0,1.5,2],[0,1,2,3],[0,.75,2.5]][drum];CP=[[1,3],[1,3],[1,3],[2]][drum];BP=[[0,.5,.75,1.5,2,2.5,3,3.5],[0,.75,2,2.75],[0,1.5,2,3.5],[0,.75,1.5,2.5,3.25]][drum]
 scale=[0,3,5,7,10,12,15];mel=[[int(rng.choice(scale)) for _ in range(8)] for _ in range(2)]
 sc=scenes;q0=sc[min(1,len(sc)-1)]['start'];brk=sc[int(len(sc)*.55)]
+# Einstieg (Bildtyp hook): Musik sofort da, Schlag auf jeden Schnitt
+hits=[]
+norm=lambda w:re.sub(r'[^a-zäöüß0-9]','',w.lower())
+def at(s,k):
+  w,_,z=k.partition('/');f=[x for x in s['words'] if norm(x['w']).startswith(norm(w))]
+  if len(f)<int(z or 1):sys.exit('Stichwort fehlt: '+k)
+  return f[int(z or 1)-1]['a']-.05
+for s in sc:
+  if s['bild']['typ']!='hook':continue
+  for j,x in enumerate(s['bild']['takte']):
+    hits.append((at(s,x['k']) if j else s['start']-.1,.5))
+    if 'stempel' in x:hits.append((at(s,x['stempel']['k']),.9))
+if sc[0]['bild']['typ']=='hook':q0=0
+bt=tt(.7);boom=np.sin(2*np.pi*(38*bt+130*(1-np.exp(-bt*22))/22))*np.exp(-bt*5)+.35*nz(len(bt))*np.exp(-bt*30)
+for a,g in hits:add(max(0,a),boom,g*1.5)
 t=0.;bar=0
 while t<D-1:
   f=roots[bar%4];quiet=t<q0-.1 or brk['start']<=t<brk['end']
