@@ -38,6 +38,10 @@ tablepush:d=>{let a=L(.84,1.02,d),F=[-215,-6];return{hip:[F[0]+300*Math.sin(a),F
 plank:(d,ph,bad)=>{let q=line(86,bad?48*d:Math.sin(ph*14)*2);return{hip:q.H,tor:q.tor,f:[[q.F[0],-6]],fore:1,toe:1}},
 climber:d=>{let q=line(168);return{hip:q.H,tor:q.tor,f:[[q.F[0],-6],mix([q.F[0],-6],[70,-40],d)],h:[222,0],toe:1}},
 hinge:d=>({hip:mix([0,-296],[-95,-262],d),tor:L(.02,1.25,d),f:[[0,0]],hang:1,eq:'bar'}),
+deadlift:d=>({hip:mix([-120,-170],[0,-298],d),tor:L(1,.02,d),f:[[0,0]],bar:32}),
+deadround:d=>({hip:mix([-120,-190],[-20,-296],d),tor:L(1.1,.3,d),f:[[0,0]],bar:40,round:L(58,40,d)}),
+deadweg:d=>({hip:mix([-85,-190],[-15,-297],d),tor:L(1.15,.12,d),f:[[0,0]],bar:L(140,88,d)}),
+deadhyper:d=>({hip:mix([0,-298],[34,-294],d),tor:L(.02,-.42,d),f:[[0,0]],bar:L(32,48,d)}),
 row:d=>({hip:[-88,-262],tor:1.12,f:[[0,0]],hs:mix([0,168],[-70,72],d),eq:'db',bend:1}),
 press:d=>({hip:[0,-298],tor:0,f:[[0,0]],hs:mix([62,-14],[8,-170],d),eq:'db'}),
 curl:d=>({hip:[0,-298],tor:.02,f:[[0,0]],ua:3.05,fa:L(2.95,.45,d),eq:'db'}),
@@ -63,6 +67,7 @@ const SP={benchtop(d,co,bad){let a=bad?1.5:.88,ac=ARM||(bad?OR:AC),st='#8B9096';
  wrist(d,co,bad){let a=bad?-L(.15,1.05,d):0,ac=ARM||(bad?OR:AC);X.save();X.setLineDash([22,18]);X.lineWidth=8;X.strokeStyle=bad?OR:AC;X.beginPath();X.moveTo(0,40);X.lineTo(0,-235);X.stroke();X.restore();ln([[0,265],[0,60]],92,co);X.save();X.translate(0,50);X.rotate(a);ln([[-10,0],[-46,-150]],74,co);plate(4,-112,46,'#8B9096');ln([[-46,-160],[8,-184],[66,-150],[70,-102]],40,ac);ln([[0,-34],[62,-52]],38,ac);X.restore()}};
 function fig(m,x,y,k,d,ph,co,bad){if(SP[m]){X.save();X.translate(x,y);X.scale(k,k);SP[m](d,co,bad);X.restore();return}if(m=='front')return front(x,y,k,d,co,bad);let q=MV[m](d,ph,bad);X.save();X.translate(x,y);X.scale(k,k);
  let H=q.hip,S=[H[0]+Math.sin(q.tor)*190,H[1]-Math.cos(q.tor)*190],hl=q.tor+(q.toe||q.knee?-.12:0),hd=[S[0]+Math.sin(hl)*66+(Math.abs(q.tor)<.9?8:0),S[1]-Math.cos(hl)*66];
+ let BW;if(q.bar!=null){let dx=q.bar-S[0];BW=[q.bar,S[1]+Math.sqrt(Math.max(0,172*172-dx*dx))];plate(BW[0],BW[1],100,'#8B9096')}
  if(q.wall){X.fillStyle=GR;X.fillRect(q.wall-24,-480,24,480)}
  if(q.wand){X.fillStyle=GR;X.fillRect(q.wand,-620,26,642)}if(q.tisch){rr(150,-152,250,26,10,GR);X.fillStyle=GR;X.fillRect(175,-130,18,152);X.fillRect(357,-130,18,152)}
  if(q.bench){rr(-180,-118,300,26,10,GR);X.fillStyle=GR;X.fillRect(-150,-95,18,95);X.fillRect(70,-95,18,95)}
@@ -71,7 +76,8 @@ function fig(m,x,y,k,d,ph,co,bad){if(SP[m]){X.save();X.translate(x,y);X.scale(k,
  legs.forEach(({f,i})=>{let[K,F]=q.knee?[q.knee,f]:ik(H,f,150,150,-1),c2=i?(co==BK?GR:'#A9A69F'):co;
   if(q.toe)ln([F,[F[0]+10,F[1]+14]],34,c2);else if(q.heel)ln([[F[0]-10,F[1]+4],[62,4]],34,c2);else if(!q.knee)ln([[F[0]-14,F[1]+(q.flo?6:4)],[F[0]+58,F[1]+(q.flo?18:4)]],34,c2);ln([H,K,F],i?48:54,c2)});
  let gA=v=>[S[0]+Math.sin(v)*88,S[1]+Math.cos(v)*88],E,W;
- if(q.arm!=null){E=gA(q.arm);W=[E[0]+Math.sin(q.arm+.12)*85,E[1]+Math.cos(q.arm+.12)*85]}
+ if(BW){W=BW;E=[(S[0]+W[0])/2,(S[1]+W[1])/2]}
+ else if(q.arm!=null){E=gA(q.arm);W=[E[0]+Math.sin(q.arm+.12)*85,E[1]+Math.cos(q.arm+.12)*85]}
  else if(q.run!=null){E=gA(q.run);W=[E[0]+Math.sin(q.run+1.6)*80,E[1]+Math.cos(q.run+1.6)*80]}
  else if(q.ua!=null){E=[S[0]+Math.sin(q.ua)*88,S[1]-Math.cos(q.ua)*88];W=[E[0]+Math.sin(q.fa)*85,E[1]-Math.cos(q.fa)*85]}
  else if(q.fore){E=[S[0],-10];W=[S[0]+88,-10]}
@@ -82,7 +88,7 @@ function fig(m,x,y,k,d,ph,co,bad){if(SP[m]){X.save();X.translate(x,y);X.scale(k,
  if(q.eq=='db'){rr(W[0]-46,W[1]-26,92,52,12,'#8B9096');rr(W[0]-20,W[1]-14,40,28,6,BK)}
  if(q.eq=='kb'){rr(W[0]-34,W[1]-16,68,84,26,'#8B9096')}
  X.restore();return q}
-const FIGB={benchtop:[540,850,1.4],blades:[540,870,1.25],wrist:[570,850,1.5],wallpush:[480,1160,1.15],tablepush:[470,1110,1.35],pushup:[545,1090,1.5],kneepushup:[500,1090,1.6],plank:[545,1080,1.5],climber:[545,1090,1.5],bridge:[545,1080,1.6],bench:[500,1130,1.45],pullup:[540,1240,1.1],hinge:[545,1170,1.35],row:[520,1170,1.35],press:[540,1150,1.05]};
+const FIGB={benchtop:[540,850,1.4],blades:[540,870,1.25],wrist:[570,850,1.5],wallpush:[480,1160,1.15],tablepush:[470,1110,1.35],pushup:[545,1090,1.5],kneepushup:[500,1090,1.6],plank:[545,1080,1.5],climber:[545,1090,1.5],bridge:[545,1080,1.6],bench:[500,1130,1.45],pullup:[540,1240,1.1],deadlift:[500,1150,1.25],deadround:[500,1150,1.25],deadweg:[450,1150,1.25],deadhyper:[500,1150,1.25],hinge:[545,1170,1.35],row:[520,1170,1.35],press:[540,1150,1.05]};
 function tick(x,y,ok,p,r=52){if(p<=0)return;X.save();X.translate(x,y);X.scale(bk(p),bk(p));X.beginPath();X.arc(0,0,r,0,7);X.fillStyle=ok?AC:OR;X.fill();ok?check(0,0,r*.5,r*.24,BK):cross(0,0,r*.38,r*.24,BK);X.restore()}
 function head(v,t,s,y=385){if(v.nr==null&&!v.titel)return;let x=110;if(v.nr!=null){let p=bk(P(t,s.start,.3));X.save();X.translate(190,y);X.scale(p,p);rr(-80,-90,160,180,24,AC);T(v.nr,0,5,150,BK);X.restore();x=305}
  if(v.titel){let sz=fit(v.titel,v.nr!=null?690:860,v.nr!=null?118:130);T(v.titel,v.nr!=null?x:540,y+6,sz,CR,{al:v.nr!=null?'left':'center',a:s.i?P(t,s.start+.1,.2):1})}}
@@ -94,7 +100,7 @@ hook(t,s,v){let ts=v.takte.map((b,i)=>i?at(s,b.k):s.start-.06),i=ts.findLastInde
  let vis=b.e||b.m,top=vis?315:290,H=vis?(b.zeilen.length>1?430:290):940,l=b.zeilen,zs=l.map(q=>fit(q,900,vis?260:400)),tot=zs.reduce((x,y)=>x+y*1.1,0),k=Math.min(1,H/tot),y=top+(H-tot*k)/2;
  l.forEach((q,j)=>{let h=zs[j]*k;T(q,540,y+h*.58,h,b.c&&j==l.length-1?col(b.c):ink);y+=h*1.1});
  if(b.e)T(b.e,540,985,430,ink,{f:'Noto Color Emoji',r:Math.sin(u*7)*.09});
- if(b.m){let[x,yy,kk]=FIGB[b.m]||[500,1145,1.2],rp=b.tempo||1.1,d=b.halt!=null?b.halt+.05*Math.sin(u*40):.5-.5*Math.cos((u+.1)/rp*2*Math.PI);if(!SP[b.m])ln([[90,yy+22*kk],[990,yy+22*kk]],10,ink);ARM=g=='ac'?CR:g=='bk'?AC:OR;if(g=='or')ARM=CR;if(SP[b.m]){yy+=60;kk*=.92}fig(b.m,x,yy,kk,d,Math.max(0,u),ink,b.falsch);ARM=null}
+ if(b.m){let[x,yy,kk]=FIGB[b.m]||[500,1145,1.2],rp=b.tempo||1.1,d=b.halt!=null?b.halt+.05*Math.sin(u*40):.5-.5*Math.cos((u+.1)/rp*2*Math.PI);if(!SP[b.m])ln([[90,yy+22*kk],[990,yy+22*kk]],10,ink);ARM=g=='ac'?CR:g=='bk'?AC:OR;if(g=='or')ARM=CR;if(SP[b.m]){yy+=60;kk*=.92}else if(b.m.startsWith('dead'))kk*=.8;fig(b.m,x,yy,kk,d,Math.max(0,u),ink,b.falsch);ARM=null}
  X.restore();
  if(b.stempel){let w=at(s,b.stempel.k),q=P(t,w,.14);if(q>0){let j=16*Math.exp(-(t-w)*10);X.save();X.translate(540+Math.sin(t*80)*j,b.stempel.y||790);X.rotate(-.13);X.scale(L(2.6,1,eo(q)),L(2.6,1,eo(q)));X.globalAlpha=q;let n=fit(b.stempel.s,800,270);X.font=n+'px Anton';let W=X.measureText(b.stempel.s).width+90;rr(-W/2,-n*.68,W,n*1.36,26,BK);T(b.stempel.s,0,n*.05,n,b.stempel.c?col(b.stempel.c):CR);X.restore()}}},
 // große Wörter, erscheinen im Sprechtakt
