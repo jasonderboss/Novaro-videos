@@ -16,16 +16,16 @@
  "_": "Je Uhrzeit wechseln sich die Themen tageweise ab (gerade Kalendertage: zweites Thema, ungerade: erstes). fertig = gebaut, wartet auf Uhrzeit. gepostet = erledigt, nie erneut posten.",
  "fertig": [
   {
-   "id": "uebungen-02-bankdruecken",
-   "fuer": "2026-12-31 19"
-  },
-  {
    "id": "disziplin-02-nie-zweimal",
    "fuer": "2027-01-01 06"
   },
   {
    "id": "uebungen-03-kreuzheben",
    "fuer": "2027-01-01 13"
+  },
+  {
+   "id": "gym-03-cardio",
+   "fuer": "2027-01-01 19"
   }
  ],
  "gepostet": [
@@ -73,6 +73,11 @@
    "id": "ernaehrung-02-spaet-essen",
    "am": "2026-12-31 12:57",
    "video_id": "7725435738132712737"
+  },
+  {
+   "id": "uebungen-02-bankdruecken",
+   "am": "2026-12-31 18:57",
+   "video_id": "7725528460763860263"
   }
  ],
  "ideen": {
@@ -100,7 +105,8 @@
    "Erster Tag im Gym: 5 Übungen",
    "Drei Anfängerfehler (Skript 5 im Videoplan)",
    "Wie lange Pause zwischen Sätzen",
-   "Cardio killt Muskeln? Mythos prüfen"
+   "Mythos: Bauchfett gezielt wegtrainieren",
+   "Trainieren bis zum Muskelversagen: nötig?"
   ]
  },
  "zeiten_hinweis": "Ab 2027-01-01 im Januar: ungerade Tage zweites Thema, gerade Tage erstes (sonst käme nach dem 31.12. zweimal dasselbe)."
