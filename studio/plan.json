@@ -16,16 +16,16 @@
  "_": "Je Uhrzeit wechseln sich die Themen tageweise ab (gerade Kalendertage: zweites Thema, ungerade: erstes). fertig = gebaut, wartet auf Uhrzeit. gepostet = erledigt, nie erneut posten.",
  "fertig": [
   {
-   "id": "disziplin-02-nie-zweimal",
-   "fuer": "2027-01-01 06"
-  },
-  {
    "id": "uebungen-03-kreuzheben",
    "fuer": "2027-01-01 13"
   },
   {
    "id": "gym-03-cardio",
    "fuer": "2027-01-01 19"
+  },
+  {
+   "id": "motivation-03-pause",
+   "fuer": "2027-01-02 06"
   }
  ],
  "gepostet": [
@@ -78,6 +78,11 @@
    "id": "uebungen-02-bankdruecken",
    "am": "2026-12-31 18:57",
    "video_id": "7725528460763860263"
+  },
+  {
+   "id": "disziplin-02-nie-zweimal",
+   "am": "2027-01-01 05:57",
+   "video_id": "7725698442403630375"
   }
  ],
  "ideen": {
@@ -87,7 +92,8 @@
   ],
   "Motivation": [
    "Vergleich dich nur mit deinem Zettel",
-   "Nach der Pause wieder anfangen"
+   "Mythos: Motivation muss zuerst da sein",
+   "Warum Musik beim Training hilft (Studienlage prüfen)"
   ],
   "Übungen": [
    "Klimmzug (in #3 angekündigt, also #4)",
