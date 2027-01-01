@@ -16,16 +16,16 @@
  "_": "Je Uhrzeit wechseln sich die Themen tageweise ab (gerade Kalendertage: zweites Thema, ungerade: erstes). fertig = gebaut, wartet auf Uhrzeit. gepostet = erledigt, nie erneut posten.",
  "fertig": [
   {
-   "id": "uebungen-03-kreuzheben",
-   "fuer": "2027-01-01 13"
-  },
-  {
    "id": "gym-03-cardio",
    "fuer": "2027-01-01 19"
   },
   {
    "id": "motivation-03-pause",
    "fuer": "2027-01-02 06"
+  },
+  {
+   "id": "ernaehrung-03-fruehstueck",
+   "fuer": "2027-01-02 13"
   }
  ],
  "gepostet": [
@@ -83,6 +83,11 @@
    "id": "disziplin-02-nie-zweimal",
    "am": "2027-01-01 05:57",
    "video_id": "7725698442403630375"
+  },
+  {
+   "id": "uebungen-03-kreuzheben",
+   "am": "2027-01-01 12:57",
+   "video_id": "7725806730856254759"
   }
  ],
  "ideen": {
@@ -105,7 +110,8 @@
   "Ernährung": [
    "Wie viel trinken wirklich",
    "Ballaststoffe",
-   "Frühstück: Pflicht oder Mythos"
+   "Mythos: Kohlenhydrate am Abend",
+   "Mythos: Eier und Cholesterin"
   ],
   "Gym": [
    "Erster Tag im Gym: 5 Übungen",
