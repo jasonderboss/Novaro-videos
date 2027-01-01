@@ -39,3 +39,6 @@ Farben `c`: ac (Themenfarbe) cr or bk gr. `nr` + `titel` = nummerierte Überschr
 - Keine Heilversprechen, keine Crash-Diäten, kein Abnehmdruck, keine Kalorienverbote, keine leistungssteigernden Mittel. Bei Schmerzen oder Krankheit: ärztlich abklären.
 - Keine echten Personen, Marken oder fremde Musik.
 - Schluss: einfache Kommentarfrage und Folgen-Aufruf für die nächste Nummer. 4 bis 6 Hashtags.
+
+## Posten: Zeitüberschreitung
+Am 01.01.2027 meldete Windsor „did not finish publishing within 150 seconds“, das Video war trotzdem online und erst nach über 4 Minuten in `get_data` sichtbar. Nie sofort erneut senden: mindestens 30 Minuten warten, dann nachsehen.
