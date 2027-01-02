@@ -16,16 +16,16 @@
  "_": "Je Uhrzeit wechseln sich die Themen tageweise ab (gerade Kalendertage: zweites Thema, ungerade: erstes). fertig = gebaut, wartet auf Uhrzeit. gepostet = erledigt, nie erneut posten.",
  "fertig": [
   {
-   "id": "motivation-03-pause",
-   "fuer": "2027-01-02 06"
-  },
-  {
    "id": "ernaehrung-03-fruehstueck",
    "fuer": "2027-01-02 13"
   },
   {
    "id": "uebungen-04-klimmzug",
    "fuer": "2027-01-02 19"
+  },
+  {
+   "id": "disziplin-03-wenn-dann",
+   "fuer": "2027-01-03 06"
   }
  ],
  "gepostet": [
@@ -93,12 +93,18 @@
    "id": "gym-03-cardio",
    "am": "2027-01-01 18:56",
    "video_id": "7725900485793811751"
+  },
+  {
+   "id": "motivation-03-pause",
+   "am": "2027-01-02 05:57",
+   "video_id": "7726069396422069537"
   }
  ],
  "ideen": {
   "Disziplin": [
-   "Wenn-dann-Pläne",
-   "Handy raus aus dem Schlafzimmer"
+   "Handy raus aus dem Schlafzimmer",
+   "Mythos: Disziplin ist angeboren",
+   "Training morgens oder abends: was hält länger durch?"
   ],
   "Motivation": [
    "Vergleich dich nur mit deinem Zettel",
