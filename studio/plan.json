@@ -16,16 +16,16 @@
  "_": "Je Uhrzeit wechseln sich die Themen tageweise ab (gerade Kalendertage: zweites Thema, ungerade: erstes). fertig = gebaut, wartet auf Uhrzeit. gepostet = erledigt, nie erneut posten.",
  "fertig": [
   {
-   "id": "ernaehrung-03-fruehstueck",
-   "fuer": "2027-01-02 13"
-  },
-  {
    "id": "uebungen-04-klimmzug",
    "fuer": "2027-01-02 19"
   },
   {
    "id": "disziplin-03-wenn-dann",
    "fuer": "2027-01-03 06"
+  },
+  {
+   "id": "uebungen-05-schulterdruecken",
+   "fuer": "2027-01-03 13"
   }
  ],
  "gepostet": [
@@ -98,6 +98,10 @@
    "id": "motivation-03-pause",
    "am": "2027-01-02 05:57",
    "video_id": "7726069396422069537"
+  },
+  {
+   "id": "ernaehrung-03-fruehstueck",
+   "am": "2027-01-02 12:57"
   }
  ],
  "ideen": {
@@ -112,8 +116,7 @@
    "Warum Musik beim Training hilft (Studienlage prüfen)"
   ],
   "Übungen": [
-   "Schulterdrücken (in #4 angekündigt, also #5)",
-   "Kniebeuge mit Langhantel",
+   "Kniebeuge mit Langhantel (in #5 angekündigt, also #6)",
    "Langhantelrudern",
    "Schrägbankdrücken",
    "Dips",
